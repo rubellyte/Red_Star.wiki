@@ -8,7 +8,7 @@ Tags are snippets that perform actions. They follow this syntax: `<tag:arg1;arg2
 - `username`
   - Syntax: `<username>`
   - Description: The `username` tag replaces itself with the command user's raw name.
-- `usernick
+- `usernick`
   - Syntax: `<usernick>`
   - Description: The `usernick` tag replaces itself with the command user's nickname, or raw name if they don't have one.
 - `usermention`
