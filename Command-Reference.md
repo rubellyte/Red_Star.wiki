@@ -20,7 +20,7 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Description: Lists information about a command, commands in a category, or lists categories.
 ### Roles Commands
 - CreateRole:
-  - Syntax: `createrole (name) (base) [name=string] [colour=FFFFFF] [hoist=bool] [mentionable=bool]
+  - Syntax: `createrole (name) (base) [name=string] [colour=FFFFFF] [hoist=bool] [mentionable=bool]`
   - Permissions: `MANAGE_ROLES`
   - Description: Creates a new role named `name` based on `base` with the given parameters.
 - EditRole:
