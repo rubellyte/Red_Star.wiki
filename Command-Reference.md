@@ -69,3 +69,8 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Syntax: `testmotds (month) (day) (weekday)`
   - Permissions: `MANAGE_SERVER`
   - Description: Outputs all valid MotDs for the given date.
+### Other Commands
+- AddMotD:
+  - Syntax: `addmotd (month) (day) (line)`
+  - Permissions: `MANAGE_SERVER`
+  - Description: Adds an MotD for the specified date.
