@@ -22,7 +22,7 @@ Tags are snippets that perform actions. They follow this syntax: `<tag:arg1;arg2
   - Description: The `authornick` tag replaces itself with the nickname of the command's author, or raw name if they don't have one.
 ### Control Flow Tags
 - `if`
-  - Syntax: `<if:condition;true;false>
+  - Syntax: `<if:condition;true;false>`
   - Description: The `if` tag checks if `condition` is true. If it is, it replaces itself with the `true` argument; otherwise it replaces itself with the `false` argument.
 - `not`
   - Syntax: `<not:condition>`
