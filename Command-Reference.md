@@ -64,6 +64,25 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Syntax: `lockcc (name)`
   - Permissions: `MANAGE_MESSAGES`
   - Description: Toggles the lock on Custom Command `name`, preventing it from being used.
+### Music Commands
+- JoinVoice:
+  - Description: Causes the bot to join the voice channel you're in.
+- Play:
+  - Syntax: `play (URL or search string)`
+  - Description: Plays the song specified in the voice channel.
+- SkipSong:
+  - Permissions: `MUTE_MEMBERS` (for instant skipping)
+  - Description: Votes to skip the currently playing song.
+- Volume:
+  - Syntax: `volume [0-200]`
+  - Description: Sets the volume to the given number, or prints the current volume.
+- StopSong:
+  - Permissions: `MUTE_MEMBERS`
+  - Description: Stops the current song and empties the queue.
+- Queue:
+  - Description: Prints out the song queue.
+- NowPlaying:
+  - Description: Prints information about the currently playing song.
 ### Debug Commands
 - TestMotDs:
   - Syntax: `testmotds (month) (day) (weekday)`
