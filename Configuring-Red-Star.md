@@ -5,6 +5,8 @@ Below are the options and their descriptions.
 - `client_id`: This is your bot's client ID, as shown on the Discord applications page.
 - `token`: This is your bot's token, as shown on the Discord applications page. Keep it secret!
 - `plugin_path`: This is where Red Star will load plugin files from.
+- `shelve_path`: This is where Red Star will save persistent plugin storage. Should **not** have an extension; the file is saved differently by platform.
+- `shelve_save_interval`: How often Red Star will save persistent plugin storage.
 ### Announcer:
 - `greeting_enabled`: This controls whether or not the bot will display `greeting_message` when first loaded.
 - `greeting_message`: If enabled, the message the bot will display when first loaded.
@@ -26,6 +28,7 @@ Below are the options and their descriptions.
 - `motd_file`: The file path from which MotD will load its messages.
 - `motd_channel`: A channel ID string; the channel in which MotD will send its messages.
 ### Music Player
+- `allow_pause`: If this is set, the `pausesong` and `resumesong` commands will be enabled.
 - `default_volume`: The default volume for music.
 - `force_music_channel`: If this is set, the bot will only join `music_channel`
 - `max_queue_length`: The maximum number of items in the queue at once.
