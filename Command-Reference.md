@@ -10,6 +10,18 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Syntax: `update_avatar (URL)`
   - Permissions: `MANAGE_SERVER`
   - Description: Changes the avatar of the bot to the image at `URL`.
+- Activate:
+  - Syntax: `activate (plugin)`
+  - Permissions: `MANAGE_SERVER`
+  - Description: Activates the specified inactive plugin.
+- Deactivate:
+  - Syntax: `deactivate (plugin)`
+  - Permissions: `MANAGE_SERVER`
+  - Description: Deactivates the specified active plugin. Note that you cannot deactivate bot_management.
+- List_Plugins:
+  - Syntax: `list_plugins`
+  - Permissions: `MANAGE_SERVER`
+  - Description: Lists all plugins and their activation status.
 - Shutdown:
   - Syntax: `shutdown`
   - Permissions: `MANAGE_SERVER`
@@ -66,22 +78,34 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Description: Toggles the lock on Custom Command `name`, preventing it from being used.
 ### Music Commands
 - JoinVoice:
+  - Syntax: `joinvoice`
+  - Aliases: `joinvc`
   - Description: Causes the bot to join the voice channel you're in.
 - Play:
   - Syntax: `play (URL or search string)`
   - Description: Plays the song specified in the voice channel.
+- PauseSong:
+  - Syntax: `pausesong`
+  - Description: Pauses the currently playing song.
+- ResumeSong:
+  - Syntax: `resumesong`
+  - Description: Resumes the currently playing song.
 - SkipSong:
+  - Syntax: `skipsong`
   - Permissions: `MUTE_MEMBERS` (for instant skipping)
   - Description: Votes to skip the currently playing song.
 - Volume:
   - Syntax: `volume [0-200]`
   - Description: Sets the volume to the given number, or prints the current volume.
 - StopSong:
+  - Syntax: `stopsong`
   - Permissions: `MUTE_MEMBERS`
   - Description: Stops the current song and empties the queue.
 - Queue:
+  - Syntax: `queue`
   - Description: Prints out the song queue.
 - NowPlaying:
+  - Syntax: `nowplaying`
   - Description: Prints information about the currently playing song.
 ### Debug Commands
 - TestMotDs:
