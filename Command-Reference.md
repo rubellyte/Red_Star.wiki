@@ -30,6 +30,9 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
 - Help:
   - Syntax: `help [command/category]`
   - Description: Lists information about a command, commands in a category, or lists categories.
+- About:
+  - Syntax: `about`
+  - Description: Displays information about the Red Star bot.
 ### Roles Commands
 - CreateRole:
   - Syntax: `createrole (name) (base) [name=string] [colour=FFFFFF] [hoist=bool] [mentionable=bool]`
