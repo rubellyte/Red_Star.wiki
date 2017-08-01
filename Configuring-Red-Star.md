@@ -25,6 +25,13 @@ Below are the options and their descriptions.
 ### MotD
 - `motd_file`: The file path from which MotD will load its messages.
 - `motd_channel`: A channel ID string; the channel in which MotD will send its messages.
-
+### Music Player
+- `default_volume`: The default volume for music.
+- `force_music_channel`: If this is set, the bot will only join `music_channel`
+- `max_queue_length`: The maximum number of items in the queue at once.
+- `max_video_length`: The maximum length of a video in seconds.
+- `music_channel`: A channel ID string; the channel which the bot can join if `force_music_channel` is set.
+- `no_permission_lines`: A list of lines the bot can use when a user doesn't have permission to do something.
+- `ytdl_options`: A dictionary of settings for `youtube-dl`.
 ### Miscellaneous Information
 - Channel IDs can be obtained by enabling Developer Mode in Discord (Settings > Appearance), right-clicking the channel you want the ID of, and clicking "Copy ID."
