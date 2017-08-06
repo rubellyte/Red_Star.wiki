@@ -10,6 +10,14 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Syntax: `update_avatar (URL)`
   - Permissions: `MANAGE_SERVER`
   - Description: Changes the avatar of the bot to the image at `URL`.
+- Get_Config:
+  - Syntax: `get_config (path/to/value)`
+  - Permissions: `MANAGE_SERVER`
+  - Description: Displays the value at the specified config path.
+- Set_Config:
+  - Syntax: `set_config (path/to/value) (value)`
+  - Permissions: `MANAGE_SERVER`
+  - Description: Changes the config value at the specified path to the specified value.
 - Activate:
   - Syntax: `activate (plugin)`
   - Permissions: `MANAGE_SERVER`
@@ -52,9 +60,11 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Description: Moves role `name` to `position` in the list.
 - RoleInfo:
   - Syntax: `roleinfo (name)`
+  - Aliases: `inforole`
   - Description: Returns information about a role.
 - ListRoles:
   - Syntax: `listroles`
+  - Aliases: `listrole`
   - Permissions: `MANAGE_ROLES`
   - Description: Lists every role on the server. Potentially *very* long, so limited access.
 ### Custom Commands Commands
@@ -101,15 +111,34 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Syntax: `volume [0-200]`
   - Description: Sets the volume to the given number, or prints the current volume.
 - StopSong:
-  - Syntax: `stopsong`
+  - Syntax: `stopsong [HARD]`
   - Permissions: `MUTE_MEMBERS`
-  - Description: Stops the current song and empties the queue.
+  - Description: Stops the current song and empties the queue. If `HARD` is specified, removes all cached songs as well.
 - Queue:
   - Syntax: `queue`
   - Description: Prints out the song queue.
 - NowPlaying:
   - Syntax: `nowplaying`
   - Description: Prints information about the currently playing song.
+- Musicban:
+  - Syntax: `musicban (User ID or mention)`
+  - Permissions: `MUTE_MEMBERS`
+  - Description: Disallows the specified user from using music commands.
+- Musicunban:
+  - Syntax: `musicunban (User ID or mention)`
+  - Permissions: `MUTE_MEMBERS`
+  - Description: Allows the specified user to use music commands.
+- Appendqueue:
+  - Syntax: `appendqueue (list of songs)`
+  - Permissions: `MUTE_MEMBERS`
+  - Description: Appends the given songs to the queue, ignoring length restrictions.
+- Dumpqueue:
+  - Syntax: `dumpqueue`
+  - Permissions: `MUTE_MEMBERS`
+  - Description: Dumps the current queue in !appendqueue arguments format.
+- Delqueue:
+  - Syntax: `delqueue`
+  - Description: Removes the serialized queue.
 ### Debug Commands
 - TestMotDs:
   - Syntax: `testmotds (month) (day) (weekday)`
