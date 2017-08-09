@@ -4,8 +4,16 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
 - Purge: 
   - Syntax: `purge (count) [matchstring]`
   - Permissions: `MANAGE_MESSAGES`
-  - Description: Purges `count` messages from the channel it's used in. Optionally search the messages for `matchstring` and only delete messages that match. `matchstring` can be a phrase, or a regular expression (prefix with `re:`).
+  - Description: Purges `count` messages from the channel it's used in. Optionally search the messages for `matchstring` and only delete messages that match. `matchstring` can be a phrase, a regular expression (prefix with `re:`), or a user (prefix with `author:`).
 ### Bot Management Commands
+- Get_Channel:
+  - Syntax: `get_channel [type]`
+  - Permissions: `MANAGE_SERVER`
+  - Description: Retrieves the channel of the specified type, or all channels set for the server if none specified.
+- Set_Channel:
+  - Syntax: `set_channel (type) (channel)`
+  - Permissions: `MANAGE_SERVER`
+  - Description: Sets the specified channel type to the specified channel. If `channel` is a text channel, use a mention. If `channel` is a voice channel, use its name.
 - Update_Avatar:
   - Syntax: `update_avatar (URL)`
   - Permissions: `MANAGE_SERVER`
@@ -43,21 +51,17 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Description: Displays information about the Red Star bot.
 ### Roles Commands
 - CreateRole:
-  - Syntax: `createrole (name) (base) [name=string] [colour=FFFFFF] [hoist=bool] [mentionable=bool]`
+  - Syntax: `createrole (name) (base) [name=string] [colour=FFFFFF] [hoist=bool] [mentionable=bool] [position=int]`
   - Permissions: `MANAGE_ROLES`
   - Description: Creates a new role named `name` based on `base` with the given parameters.
 - EditRole:
-  - Syntax: `editrole (name) [name=string] [colour=FFFFFF] [hoist=bool] [mentionable=bool]`
+  - Syntax: `editrole (name) [name=string] [colour=FFFFFF] [hoist=bool] [mentionable=bool] [position=int]`
   - Permissions: `MANAGE_ROLES`
   - Description: Edits role `name` with the given parameters.
 - DeleteRole:
   - Syntax: `deleterole (name) [position]`
   - Permissions: `MANAGE_ROLES`
   - Description: Deletes role `name`, in the specified position if there's more than one with the same name.
-- MoveRole:
-  - Syntax: `moverole (name) (position)`
-  - Permissions: `MANAGE_ROLES`
-  - Description: Moves role `name` to `position` in the list.
 - RoleInfo:
   - Syntax: `roleinfo (name)`
   - Aliases: `inforole`
@@ -94,6 +98,11 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Syntax: `joinvoice`
   - Aliases: `joinvc`
   - Description: Causes the bot to join the voice channel you're in.
+- LeaveVoice:
+  - Syntax: `leavevoice`
+  - Aliases: `leavevc`
+  - Permissions: `MUTE_MEMBERS` (to make the bot leave if music is playing)
+  - Description: Causes the bot to leave the voice channel.
 - Play:
   - Syntax: `play (URL or search string)`
   - Description: Plays the song specified in the voice channel.
@@ -149,3 +158,7 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Syntax: `addmotd (month) (day) (line)`
   - Permissions: `MANAGE_SERVER`
   - Description: Adds an MotD for the specified date.
+- AddHoliday:
+  - Syntax: `addholiday (month) (day)`
+  - Permissions: `MANAGE_SERVER`
+  - Description: Adds a holiday on the specified date.
