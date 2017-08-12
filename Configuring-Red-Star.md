@@ -4,7 +4,9 @@ Below are the options and their descriptions.
 ### Base options:
 - `client_id`: This is your bot's client ID, as shown on the Discord applications page.
 - `token`: This is your bot's token, as shown on the Discord applications page. Keep it secret!
+- `bot_maintainers`: This is a list of integer user IDs. Any user on this list gains access to the high-level bot management commands (configuration editing, plugin (de)activation, etc). Be careful!
 - `plugin_path`: This is where Red Star will load plugin files from.
+- `disabled_plugins`: This is a list of plugins not to load. `deactivate plugin true` modifies this list.
 - `shelve_path`: This is where Red Star will save persistent plugin storage. Should **not** have an extension; the file is saved differently by platform.
 - `shelve_save_interval`: How often Red Star will save persistent plugin storage in seconds.
 ### Announcer:
@@ -13,6 +15,18 @@ Per-server options:
 - `greeting_message`: If enabled, the message the bot will display in the `general` channel when first loaded.
 - `new_member_greeting_enabled`: This controls whether or not the bot will display a greeting message to new members.
 - `new_member_greeting_message`: If enabled, this message is displayed to new members in the `welcome` channel.
+### Anti-Spam:
+- `poll_every`: The interval the bot checks for cooldown expiry and removed members.
+Per-server options:
+- `message_count`: The number of messages which will trigger an infraction if sent within `timeout`.
+- `timeout`: The time in seconds within which `message_count` messages must be sent to count as spam.
+- `spam_reaction`: If set, the bot will warn spamming users at first threshold by adding a reaction to their messages.
+- `spam_delete`: If set, the bot will start deleting spam messages on second threshold.
+- `spam_role`: If set to a role ID, the bot will add the role to spamming users on third threshold. Used for temp-muting.
+- `spam_role_timeout`: The time after which the `spam_role` will be removed.
+- `spam_ban`: If set, the bot will ban users who hit the fourth threshold.
+- `thresholds`: The additive thresholds at which `react`, `delete`, `mute`, and `ban` are reached. Ex: If this is set to [1, 1, 2, 2], the bot will start reacting at 1 infraction, deleting at 2, muting at 4, and banning at 6.
+- `infraction_timeout`: The time in seconds at which infractions will expire.
 ### Command Dispatcher
 Per-server options:
 - `command_prefix`: The prefix the bot will use to look for commands.
@@ -22,6 +36,7 @@ Per-server options:
 Per-server options:
 - `cc_prefix`: The prefix the bot will use to look for Custom Commands.
 ### Logger
+Per-server options:
 - `log_types`: The types of events the bot will log. Valid types: `"message_delete", "message_edit", "member_join", "member_remove"`
 ### MotD
 - `motd_file`: The file path from which MotD will load its messages.
