@@ -5,42 +5,72 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Syntax: `purge (count) [matchstring]`
   - Permissions: `MANAGE_MESSAGES`
   - Description: Purges `count` messages from the channel it's used in. Optionally search the messages for `matchstring` and only delete messages that match. `matchstring` can be a phrase, a regular expression (prefix with `re:`), or a user (prefix with `author:`).
+### Anti-Spam Commands
+- Spam_Emoji:
+  - Syntax: `spam_emoji (emoji)`
+  - Permissions: `MANAGE_GUILD`
+  - Description: Sets the spam reaction emoji to the specified emoji.
+- Spam_Delete:
+  - Syntax: `spam_delete (enable/on/disable/off)`
+  - Permissions: `MANAGE_GUILD`
+  - Description: Enables or disables deleting of spam messages.
+- Spam_Role:
+  - Syntax: `spam_role (disable/off) | (set) (role ID or Name) | (time/duration) (time in seconds)`
+  - Permissions: `MANAGE_GUILD`
+  - Description: Sets the role to apply on sufficient infractions, the time it should last, or disables it.
+- Spam_Ban:
+  - Syntax: `spam_ban (enable/on/disable/off)`
+  - Permissions: `MANAGE_GUILD`
+  - Description: Enables or disables bans for repeat spammers.
+- Spam_Infractions:
+  - Syntax: `spam_ infractions (duration) (seconds) | (set) (react/del/role/ban) (number) | (eval) [attribute=value, any number] | (nothing)`
+  - Aliases: `spam_infs`
+  - Permissions: `MANAGE_GUILD`
+  - Description: Sets infraction thresholds, or infraction timeout.
+- Spam_Setting:
+  - Syntax `spam_setting (messages)/(time) (number) | (eval) [attribute=value, any number]`
+  - Permissions: `MANAGE_GUILD`
+  - Description: Sets number of messages for infraction, or spam timeout.
+- Spam_List:
+  - Syntax: `spam_list`
+  - Permissions: `VIEW_AUDIT_LOG`
+  - Description: Lists members with non-zero spam infractions.
 ### Bot Management Commands
 - Get_Channel:
   - Syntax: `get_channel [type]`
-  - Permissions: `MANAGE_SERVER`
+  - Permissions: `MANAGE_GUILD`
   - Description: Retrieves the channel of the specified type, or all channels set for the server if none specified.
 - Set_Channel:
   - Syntax: `set_channel (type) (channel)`
-  - Permissions: `MANAGE_SERVER`
+  - Permissions: `MANAGE_GUILD`
   - Description: Sets the specified channel type to the specified channel. If `channel` is a text channel, use a mention. If `channel` is a voice channel, use its name.
 - Update_Avatar:
   - Syntax: `update_avatar (URL)`
-  - Permissions: `MANAGE_SERVER`
+  - Permissions: `BOT_MAINTAINER, MANAGE_GUILD`
   - Description: Changes the avatar of the bot to the image at `URL`.
 - Get_Config:
   - Syntax: `get_config (path/to/value)`
-  - Permissions: `MANAGE_SERVER`
+  - Permissions: `BOT_MAINTAINER, MANAGE_GUILD`
   - Description: Displays the value at the specified config path.
 - Set_Config:
   - Syntax: `set_config (path/to/value) (value)`
-  - Permissions: `MANAGE_SERVER`
+  - Permissions: `BOT_MAINTAINER, MANAGE_GUILD`
   - Description: Changes the config value at the specified path to the specified value.
 - Activate:
-  - Syntax: `activate (plugin)`
-  - Permissions: `MANAGE_SERVER`
-  - Description: Activates the specified inactive plugin.
+  - Syntax: `activate (plugin) [permanent]`
+  - Permissions: `BOT_MAINTAINER, MANAGE_GUILD`
+  - Description: Activates the specified inactive plugin. If `permanent` is true, the plugin will be loaded on subsequent restarts as well.
 - Deactivate:
-  - Syntax: `deactivate (plugin)`
-  - Permissions: `MANAGE_SERVER`
-  - Description: Deactivates the specified active plugin. Note that you cannot deactivate bot_management.
+  - Syntax: `deactivate (plugin) [permanent]`
+  - Permissions: `BOT_MAINTAINER, MANAGE_GUILD`
+  - Description: Deactivates the specified active plugin. Note that you cannot deactivate bot_management. If `permanent` is true, the plugin will not be loaded on subsequent restarts as well.
 - List_Plugins:
   - Syntax: `list_plugins`
-  - Permissions: `MANAGE_SERVER`
+  - Permissions: `BOT_MAINTAINER, MANAGE_GUILD`
   - Description: Lists all plugins and their activation status.
 - Shutdown:
   - Syntax: `shutdown`
-  - Permissions: `MANAGE_SERVER`
+  - Permissions: `MANAGE_GUILD`
   - Description: Shuts down the bot.
 ### Info Commands
 - Help:
@@ -151,14 +181,14 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
 ### Debug Commands
 - TestMotDs:
   - Syntax: `testmotds (month) (day) (weekday)`
-  - Permissions: `MANAGE_SERVER`
+  - Permissions: `MANAGE_GUILD`
   - Description: Outputs all valid MotDs for the given date.
 ### Other Commands
 - AddMotD:
   - Syntax: `addmotd (month) (day) (line)`
-  - Permissions: `MANAGE_SERVER`
+  - Permissions: `MANAGE_GUILD`
   - Description: Adds an MotD for the specified date.
 - AddHoliday:
   - Syntax: `addholiday (month) (day)`
-  - Permissions: `MANAGE_SERVER`
+  - Permissions: `MANAGE_GUILD`
   - Description: Adds a holiday on the specified date.
