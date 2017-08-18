@@ -2,9 +2,10 @@ This page lists all commands and their arguments.
 An argument in `(parentheses)` is required, while an argument in `[brackets]` is optional.
 ### Admin Commands
 - Purge: 
-  - Syntax: `purge (count) [matchstring]`
+  - Syntax: `purge (count) [matchstring] [list of authors]`
+  - Aliases: `prune`
   - Permissions: `MANAGE_MESSAGES`
-  - Description: Purges `count` messages from the channel it's used in. Optionally search the messages for `matchstring` and only delete messages that match. `matchstring` can be a phrase, a regular expression (prefix with `re:`), or a user (prefix with `author:`).
+  - Description: Purges `count` messages from the channel it's used in. Optionally search the messages for `matchstring` and only delete messages that match. `matchstring` can be a phrase, a regular expression (prefix with `re:`). Also optionally search for messages by the users listed in `list of authors` and only delete those.
 ### Anti-Spam Commands
 - Spam_Emoji:
   - Syntax: `spam_emoji (emoji)`
@@ -41,9 +42,17 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Permissions: `MANAGE_GUILD`
   - Description: Retrieves the channel of the specified type, or all channels set for the server if none specified.
 - Set_Channel:
-  - Syntax: `set_channel (type) (channel)`
+  - Syntax: `set_channel (type) [channel]`
   - Permissions: `MANAGE_GUILD`
-  - Description: Sets the specified channel type to the specified channel. If `channel` is a text channel, use a mention. If `channel` is a voice channel, use its name.
+  - Description: Sets the specified channel type to the specified channel. If `channel` is a text channel, use a mention. If `channel` is a voice channel, use its name. If `channel` is missing, unsets the channel for that type.
+- LogEvent:
+  - Syntax: `logevent (add/remove) (event)`
+  - Permissions: `MANAGE_GUILD`
+  - Description: Adds or removes event types to be logged by `logger`.
+- Update_Name:
+  - Syntax: `update_name (username?) (name)`
+  - Permissions: `BOT_MAINTAINER, MANAGE_GUILD` (`BOT_MAINTAINER` is required to change the bot's username)
+  - Description: Changes the bot's nickname (or username if `username?` is true) to the given name.
 - Update_Avatar:
   - Syntax: `update_avatar (URL)`
   - Permissions: `BOT_MAINTAINER, MANAGE_GUILD`
@@ -118,7 +127,7 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Description: Displays information about Custom Command `name`.
 - SearchCCs:
   - Syntax: `searchccs (search)`
-  - Description: Returns a list of Custom Commands with names matching `search`.
+  - Description: Returns a list of Custom Commands with names or authors matching `search`.
 - LockCC:
   - Syntax: `lockcc (name)`
   - Permissions: `MANAGE_MESSAGES`
@@ -147,12 +156,16 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Permissions: `MUTE_MEMBERS` (for instant skipping)
   - Description: Votes to skip the currently playing song.
 - Volume:
-  - Syntax: `volume [0-200]`
+  - Syntax: `volume [0-100]`
   - Description: Sets the volume to the given number, or prints the current volume.
 - StopSong:
   - Syntax: `stopsong [HARD]`
   - Permissions: `MUTE_MEMBERS`
   - Description: Stops the current song and empties the queue. If `HARD` is specified, removes all cached songs as well.
+- SongMode:
+  - Syntax: `songmode (cycle/shuffle) (Cycle:none/all/one;Shuffle:on/off)`
+  - Aliases: `togglevc`
+  - Description: Enables/disables cycling of songs or shuffling of songs.
 - Queue:
   - Syntax: `queue`
   - Description: Prints out the song queue.
