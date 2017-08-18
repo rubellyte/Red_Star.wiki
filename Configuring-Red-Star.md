@@ -49,7 +49,6 @@ Per-server options:
 - `allow_pause`: If this is set, the `pausesong` and `resumesong` commands will be enabled.
 - `allow_playlists`: If this is set, playlists are allowed.
 - `default_volume`: The default volume for music.
-- `force_music_channel`: If this is set, the bot will only join the `voice_music` channel.
 - `idle_time`: The time that the channel can be empty before the bot auto-disconnects.
 - `idle_terminate`: The time that the bot can idle before it clears the queue.
 - `max_queue_length`: The maximum number of items in the queue at once.
