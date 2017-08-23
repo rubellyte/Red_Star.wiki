@@ -63,7 +63,7 @@ Tags are snippets that perform actions. They follow this syntax: `<tag:arg1;arg2
     - `!thumbnail=<url>`: sets the thumbnail image (upper right corner). Requires a valid http(s) link to an image.
     - `!image=<url>`: sets the embed image (bottom). Requires a valid http(s) link to an image.
     - `!desc/!description=<string>`: sets the embed description. Description can handle hidden links in `[text](link)` format.
-    - `<name>=<value>(=<inline>)`: any other arguments add a field to the embed, with corresponding name and text value. Inline can be true or false.
+    - `<name>=<value>(=<inline>)`: any other arguments add a field to the embed, with corresponding name and text value. Inline can be true or false. Name can be up to 256 symbols, Value can be up to 1024 symbols.
 - `noembed`
   - Syntax `<noembed:url>`
   - Description: replaces itself with the url encased in `<>` for compatibility purposes.
