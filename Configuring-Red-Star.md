@@ -17,6 +17,7 @@ Per-server options:
 - `new_member_greeting_message`: If enabled, this message is displayed to new members in the `welcome` channel.
 ### Anti-Spam:
 - `poll_every`: The interval the bot checks for cooldown expiry and removed members.
+
 Per-server options:
 - `message_count`: The number of messages which will trigger an infraction if sent within `timeout`.
 - `timeout`: The time in seconds within which `message_count` messages must be sent to count as spam.
@@ -45,6 +46,7 @@ Per-server options:
 - `download_songs_timeout`: If `download_songs` is set, the amount of time a cached file can go unplayed before it is deleted.
 - `twitch_stream`: If this is set, Twitch streams can be played.
 - `ytdl_options`: A dictionary of settings for `youtube-dl`. It is recommended that these be left at default.
+
 Per-server options:
 - `allow_pause`: If this is set, the `pausesong` and `resumesong` commands will be enabled.
 - `allow_playlists`: If this is set, playlists are allowed.
