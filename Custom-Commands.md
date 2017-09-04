@@ -1,10 +1,10 @@
 Red Star ships with a Custom Commands plugin that allows users to create their own commands that output text, and change based on the input. The Custom Commands mini-language is documented here.
 ## Tag Information
-Tags are snippets that perform actions. They follow this syntax: `<tag:arg1;arg2;arg3>` and can be nested indefinitely.
+Tags are snippets that perform actions. They follow this syntax: `<tag:arg1;arg2;arg3>` and can be nested indefinitely. Tags are evaluated in right-to-left order; this is important when working with variables. (Will be fixed soon)
 ### Input Tags
 - `args`
-  - Syntax: `<args:(number or *)>`
-  - Description: The `args` tag replaces itself with the input of the command's user. Use a number for a specific word, or `*` for all words.
+  - Syntax: `<args:(number or * or slice)>`
+  - Description: The `args` tag replaces itself with the input of the command's user. Use a number for a specific word, `*` for all words, `*` followed by a number for all arguments before that number (inclusive), and a number followed by `*` for all arguments after that number (inclusive).
 - `username`
   - Syntax: `<username>`
   - Description: The `username` tag replaces itself with the command user's raw name.
@@ -33,12 +33,30 @@ Tags are snippets that perform actions. They follow this syntax: `<tag:arg1;arg2
 - `equals`
   - Syntax: `<equals:arg1;arg2;...>`
   - Description: The `equals` tag replaces itself with `true` if all its arguments are the same and `false` otherwise.
+- `match`
+  - Syntax: `<match:arg1;arg2;...>`
+  - Description: The `match` tag replaces itself with `true` if one of its arguments matches the first and `false` otherwise.
+- `xor`
+  - Syntax: `<match:arg1;arg2>`
+  - Description: The `xor` tag replaces itself with `true` if the arguments do not match and `false` otherwise.
+- `getvar`
+  - Syntax: `<getvar:var>`
+  - Description: Gets the value of the variable `var`.
+- `setvar`
+  - Syntax: `<setvar:var;value>`
+  - Description: Sets the value of the variable `var` to `value`.
 - `hasrole`
-  - Syntax: `<hasrole:role>`
-  - Description: The `hasrole` tag replaces itself with `true` if the command's user has the role specified and `false` if they do not.
+  - Syntax: `<hasrole:role1;role2>`
+  - Description: The `hasrole` tag replaces itself with `true` if the command's user has at least one of the roles specified and `false` if they do not.
 - `random`
   - Syntax: `<random:arg1;arg2;...>`
   - Description: The `random` tag replaces itself with one of its arguments, chosen randomly.
+- `randint`
+  - Syntax: `<randint:int;[2ndint]>`
+  - Description: The `randint` tag replaces itself with an integer between `int` and `2ndint`, or between 0 and `int` if 2ndint is unspecified.
+- `choice`
+  - Syntax: `<choice:index;arg1;arg2;...>`
+  - Description: The `choice` tag replaces itself with the argument at position `index`.
 ### Text transforming tags
 - `upper`
   - Syntax: `<upper:text>`
