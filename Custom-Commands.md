@@ -67,6 +67,42 @@ Tags are snippets that perform actions. They follow this syntax: `<tag:arg1;arg2
 - `rot13`
   - Syntax: `<rot13:text>`
   - Description: The `rot13` tag replaces itself with a version of `text` that has all of its letters rotated 13 places in the alphabet.
+- `transcode`
+  - Syntax: `<transcode:text;transcoding>` or `<transcode:text;from;to>`
+  - Description: Replaces itself with a version of `text` where symbols have been replaced according to a pre-made table or to the values specified in `from` and `to`
+  - Usage:
+    - When using `from` and `to`, every symbol in `from` will be replaced with a symbol on the same place in `to`. `from` and `to` must be the same length.
+    - Supported pre-made tables:
+      - rot13
+      - circled
+      - circled_neg
+      - fwidth
+      - mbold
+      - mbolditalic
+      - fraktur
+      - frakturbold
+      - script
+      - scriptbold
+      - sans
+      - sansbold
+      - sansbolditalic
+      - sansitalic
+      - parentesized
+      - doublestruck
+      - region
+      - squared
+      - square_neg
+      - subscript
+      - superscript
+      - inverted
+      - reversed
+      - smallcaps
+      - weird1
+      - weird2
+      - weird3
+      - weird4
+      - weird5
+      - weird6
 ### Miscellaneous tags
 - `delcall`
   - Syntax: `<delcall>`
