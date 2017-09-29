@@ -37,14 +37,6 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Permissions: `VIEW_AUDIT_LOG`
   - Description: Lists members with non-zero spam infractions.
 ### Bot Management Commands
-- Get_Channel:
-  - Syntax: `get_channel [type]`
-  - Permissions: `MANAGE_GUILD`
-  - Description: Retrieves the channel of the specified type, or all channels set for the server if none specified.
-- Set_Channel:
-  - Syntax: `set_channel (type) [channel]`
-  - Permissions: `MANAGE_GUILD`
-  - Description: Sets the specified channel type to the specified channel. If `channel` is a text channel, use a mention. If `channel` is a voice channel, use its name. If `channel` is missing, unsets the channel for that type.
 - LogEvent:
   - Syntax: `logevent (add/remove) (event)`
   - Permissions: `MANAGE_GUILD`
@@ -77,10 +69,35 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Syntax: `list_plugins`
   - Permissions: `BOT_MAINTAINER, MANAGE_GUILD`
   - Description: Lists all plugins and their activation status.
+- Save:
+  - Syntax: `save`
+  - Permissions: `MANAGE_GUILD`
+  - Description: Saves the plugin storage to disk.
 - Shutdown:
   - Syntax: `shutdown`
   - Permissions: `MANAGE_GUILD`
   - Description: Shuts down the bot.
+### Channel Management Commands
+- Get_Channel:
+  - Syntax: `get_channel [type]`
+  - Permissions: `MANAGE_GUILD`
+  - Description: Retrieves the channel of the specified type, or all channels set for the server if none specified.
+- Set_Channel:
+  - Syntax: `set_channel (type) [channel]`
+  - Permissions: `MANAGE_GUILD`
+  - Description: Sets the specified channel type to the specified channel. If `channel` is a text channel, use a mention. If `channel` is a voice channel, use its name. If `channel` is missing, unsets the channel for that type.
+- Get_Category:
+  - Syntax: `get_category [category]`
+  - Permissions: `MANAGE_GUILD`
+  - Description: Gets all channels in the specified category, or lists categories if none specified.
+- Add_To_Category:
+  - Syntax: `add_to_category (category) (channel) [channel2] ...`
+  - Permissions: `MANAGE_GUILD`
+  - Description: Adds the listed channels to the specified category. If the category starts with `voice`, `channel` are the names of the voice channels, otherwise, they are text channel mentions.
+- RM_From_Category:
+  - Syntax: `rm_from_category (category) (channel) [channel2] ...`
+  - Permissions: `MANAGE_GUILD`
+  - Description: Removes the listed channels from the specified category. If the category starts with `voice`, `channel` are the names of the voice channels, otherwise, they are text channel mentions.
 ### Info Commands
 - Help:
   - Syntax: `help [command/category]`
@@ -112,12 +129,12 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Description: Lists every role on the server. Potentially *very* long, so limited access.
 ### Custom Commands Commands
 - CreateCC:
-  - Syntax: `createcc (name) (contents)`
-  - Description: Creates a Custom Command with name `name` and output `contents`. See the [[Custom Commands|Custom-Commands]] page for more information.
+  - Syntax: `createcc (name) (contents or file)`
+  - Description: Creates a Custom Command with name `name` and output `contents`. See the [[Custom Commands|Custom-Commands]] page for more information. A JSON file can be uploaded in place of the name and contents.
 - EditCC:
   - Syntax: `editcc (name) (contents)`
   - Permissions: `MANAGE_MESSAGES` (for editing others' CCs)
-  - Description: Changes the output of Custom Command `name` to `contents`.
+  - Description: Changes the output of Custom Command `name` to `contents`. A JSON file can be uploaded in place of the name and contents.
 - DelCC:
   - Syntax: `delcc (name)`
   - Permissions: `MANAGE_MESSAGES` (for deleting others' CCs)
@@ -125,13 +142,32 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
 - CCInfo:
   - Syntax: `ccinfo (name)`
   - Description: Displays information about Custom Command `name`.
+- DumpCC: 
+  - Syntax: `dumpcc (name)`
+  - Description: Dumps the specified Custom Command to a JSON file.
 - SearchCCs:
   - Syntax: `searchccs (search)`
-  - Description: Returns a list of Custom Commands with names or authors matching `search`.
+  - Description: Returns a list of Custom Commands with names or authors matching `search`. If `search` is `*`, returns all Custom Commands.
 - LockCC:
   - Syntax: `lockcc (name)`
   - Permissions: `MANAGE_MESSAGES`
   - Description: Toggles the lock on Custom Command `name`, preventing it from being used.
+- RestrictCC:
+  - Syntax: `restrictcc (name) [category]`
+  - Permissions: `MANAGE_MESSAGES`
+  - Description: Restricts the usage of the specified Custom Command to the specified category, or clears the restriction if no category is specified.
+- MuteCC:
+  - Syntax: `mutecc (name)`
+  - Permissions: `MANAGE_MESSAGES`
+  - Description: Toggles a CC mute on user `name`, preventing them from using Custom Commands.
+- BanCC:
+  - Syntax: `bancc (name)`
+  - Permissions: `MANAGE_MESSAGES`
+  - Description: Toggles a CC ban on user `name`, preventing them from making or editing Custom Commands.
+- ListCCBan:
+  - Syntax: `listccban`
+  - Permissions: `MANAGE_MESSAGES`
+  - Description: Lists all muted or banned users and their status.
 ### Music Commands
 - JoinVoice:
   - Syntax: `joinvoice`
@@ -191,11 +227,63 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
 - Delqueue:
   - Syntax: `delqueue`
   - Description: Removes the serialized queue.
+### Role Play Commands
+- Bio:
+  - Syntax: `bio (name) [set/dump/delete] [field] [value]
+  - Permissions: `MANAGE_MESSAGES` (to delete others' bios)
+  - Description: If no mode specified, prints the specified bio. If `dump`, dumps the specified bio into a JSON file. If `delete`, deletes the specified bio. If `set`, the bio is created if it does not already exist, and a variety of fields can be modified on the bio. Fields: 64 character limit: `race`, `gender`, `height`, `age`, 1024 character limit: `appearance`, `equipment`, `skills`, `personality`, `backstory`, `interests`, URL: `theme`, `link`. Setting `race` to a registered race role gives the printed bio that role's color.
+- UploadBio:
+  - Syntax: `uploadbio (file)`
+  - Description: Uploads the attached JSON file as a bio, for creating or editing.
+- ListBio: 
+  - Syntax: `listbio [name]`
+  - Description: Lists all bios, or all bios belonging to `name` if specified.
+- RaceRole:
+  - Syntax: `racerole (add/remove) (rolemention) [rolemention2] ...`
+  - Permissions: `MANAGE_MESSAGES`
+  - Description: Adds or removes the specified roles from the race role list.
+- ListRaceRoles:
+  - Syntax: `listraceroles`
+  - Description: Lists all currently set race roles.
+- GetRaceRole:
+  - Syntax: `getracerole (role)`
+  - Description: Gives the user the specified race role. Fails if this command is disabled in config.
+- Roll:
+  - Syntax: `roll [count]d[sides][+/-mod][a/d]`
+  - Description: Rolls `count` dice with `sides`, adding the result and `mod`, optionally with advantage `a` or disadvantage `d`.
+- ReloadBio:
+  - Syntax: `reloadbio`
+  - Permissions: `MANAGE_MESSAGES`
+  - Description: Reloads the bios from file.
+### Levelling Commands
+- XP:
+  - Syntax: `xp [user]`
+  - Description: Displays the XP count of the specified user or yourself.
+- ListXP:
+  - Syntax: `listxp [count]`
+  - Description: Displays `count` or 10 members with the highest XP values on the server.
+- EvalXP:
+  - Syntax: `evalxp`
+  - Permissions: `MANAGE_GUILD`
+  - Description: Recounts XP for all members in all XP-earning channels. Remember to `nukexp` first!
+- NukeXP:
+  - Syntax: `nukexp`
+  - Permissions: `MANAGE_GUILD`
+  - Description: Deletes the XP table for the server.
+- XPConfig:
+  - Syntax: `xpconfig [option] [value]`
+  - Aliases: `xpsettings`
+  - Permissions: `MANAGE_GUILD`
+  - Description: Displays or edits the server's XP settings. Options: `low_cutoff (number)`: the minimum post length to earn XP. `xp_min (number)`: The XP earned for a minimum-length post. `xp_max (number)`: The XP earned for a maximum-length (2000 character) post. It is recommended that you `nukexp` and `evalxp` after changing these settings.
 ### Debug Commands
 - TestMotDs:
   - Syntax: `testmotds (month) (day) (weekday)`
   - Permissions: `MANAGE_GUILD`
   - Description: Outputs all valid MotDs for the given date.
+- Last_Error:
+  - Syntax: `last_error (command/event/unhandled)`
+  - Permissions: `MANAGE_GUILD`
+  - Description: Prints the last error to occur in the specified context.
 ### Other Commands
 - AddMotD:
   - Syntax: `addmotd (month) (day) (line)`
@@ -205,3 +293,7 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Syntax: `addholiday (month) (day)`
   - Permissions: `MANAGE_GUILD`
   - Description: Adds a holiday on the specified date.
+- Dump:
+  - Syntax: `dump (latest msg) (earliest msg) [filename]`
+  - Permissions: `MANAGE_MESSAGES`
+  - Description: Dumps a log of the channel, from `earliest msg` to `latest msg`, to a file.
