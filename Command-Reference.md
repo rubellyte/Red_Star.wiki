@@ -7,54 +7,55 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Permissions: `MANAGE_MESSAGES`
   - Description: Purges `count` messages from the channel it's used in. Optionally search the messages for `matchstring` and only delete messages that match. `matchstring` can be a phrase, a regular expression (prefix with `re:`). Also optionally search for messages by the users listed in `list of authors` and only delete those.
 ### Anti-Spam Commands
-- Spam_Emoji:
-  - Syntax: `spam_emoji (emoji)`
+- SpamEmoji:
+  - Syntax: `spamemoji (emoji)`
   - Permissions: `MANAGE_GUILD`
   - Description: Sets the spam reaction emoji to the specified emoji.
-- Spam_Delete:
-  - Syntax: `spam_delete (enable/on/disable/off)`
+- SpamDelete:
+  - Syntax: `spamdelete (enable/on/disable/off)`
   - Permissions: `MANAGE_GUILD`
   - Description: Enables or disables deleting of spam messages.
-- Spam_Role:
-  - Syntax: `spam_role (disable/off) | (set) (role ID or Name) | (time/duration) (time in seconds)`
+- SpamRole:
+  - Syntax: `spamrole (disable/off) | (set) (role ID or Name) | (time/duration) (time in seconds)`
   - Permissions: `MANAGE_GUILD`
   - Description: Sets the role to apply on sufficient infractions, the time it should last, or disables it.
-- Spam_Ban:
-  - Syntax: `spam_ban (enable/on/disable/off)`
+- SpamBan:
+  - Syntax: `spamban (enable/on/disable/off)`
   - Permissions: `MANAGE_GUILD`
   - Description: Enables or disables bans for repeat spammers.
-- Spam_Infractions:
-  - Syntax: `spam_ infractions (duration) (seconds) | (set) (react/del/role/ban) (number) | (eval) [attribute=value, any number] | (nothing)`
-  - Aliases: `spam_infs`
+- SpamInfractions:
+  - Syntax: `spaminfractions (duration) (seconds) | (set) (react/del/role/ban) (number) | (eval) [attribute=value, any number] | (nothing)`
+  - Aliases: `SpamInfs`
   - Permissions: `MANAGE_GUILD`
   - Description: Sets infraction thresholds, or infraction timeout.
-- Spam_Setting:
-  - Syntax `spam_setting (messages)/(time) (number) | (eval) [attribute=value, any number]`
+- SpamSettings:
+  - Syntax `spamsettings (messages)/(time) (number) | (eval) [attribute=value, any number]`
+  - Aliases: `SpamConfig`
   - Permissions: `MANAGE_GUILD`
   - Description: Sets number of messages for infraction, or spam timeout.
-- Spam_List:
-  - Syntax: `spam_list`
-  - Permissions: `VIEW_AUDIT_LOG`
+- SpamList:
+  - Syntax: `spamlist`
+  - Permissions: `MANAGE_MESSAGES`
   - Description: Lists members with non-zero spam infractions.
 ### Bot Management Commands
 - LogEvent:
   - Syntax: `logevent (add/remove) (event)`
   - Permissions: `MANAGE_GUILD`
   - Description: Adds or removes event types to be logged by `logger`.
-- Update_Name:
-  - Syntax: `update_name (username?) (name)`
+- UpdateName:
+  - Syntax: `updatename (username?) (name)`
   - Permissions: `BOT_MAINTAINER, MANAGE_GUILD` (`BOT_MAINTAINER` is required to change the bot's username)
   - Description: Changes the bot's nickname (or username if `username?` is true) to the given name.
-- Update_Avatar:
-  - Syntax: `update_avatar (URL)`
+- UpdateAvatar:
+  - Syntax: `updateavatar (URL)`
   - Permissions: `BOT_MAINTAINER, MANAGE_GUILD`
   - Description: Changes the avatar of the bot to the image at `URL`.
-- Get_Config:
-  - Syntax: `get_config (path/to/value)`
+- GetConfig:
+  - Syntax: `getconfig (path/to/value)`
   - Permissions: `BOT_MAINTAINER, MANAGE_GUILD`
   - Description: Displays the value at the specified config path.
-- Set_Config:
-  - Syntax: `set_config (path/to/value) (value)`
+- SetConfig:
+  - Syntax: `setconfig (path/to/value) (value)`
   - Permissions: `BOT_MAINTAINER, MANAGE_GUILD`
   - Description: Changes the config value at the specified path to the specified value.
 - Activate:
@@ -65,8 +66,8 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Syntax: `deactivate (plugin) [permanent]`
   - Permissions: `BOT_MAINTAINER, MANAGE_GUILD`
   - Description: Deactivates the specified active plugin. Note that you cannot deactivate bot_management. If `permanent` is true, the plugin will not be loaded on subsequent restarts as well.
-- List_Plugins:
-  - Syntax: `list_plugins`
+- ListPlugins:
+  - Syntax: `listplugins`
   - Permissions: `BOT_MAINTAINER, MANAGE_GUILD`
   - Description: Lists all plugins and their activation status.
 - Save:
@@ -78,23 +79,23 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Permissions: `MANAGE_GUILD`
   - Description: Shuts down the bot.
 ### Channel Management Commands
-- Get_Channel:
-  - Syntax: `get_channel [type]`
+- GetChannel:
+  - Syntax: `getchannel [type]`
   - Permissions: `MANAGE_GUILD`
   - Description: Retrieves the channel of the specified type, or all channels set for the server if none specified.
-- Set_Channel:
-  - Syntax: `set_channel (type) [channel]`
+- SetChannel:
+  - Syntax: `setchannel (type) [channel]`
   - Permissions: `MANAGE_GUILD`
   - Description: Sets the specified channel type to the specified channel. If `channel` is a text channel, use a mention. If `channel` is a voice channel, use its name. If `channel` is missing, unsets the channel for that type.
-- Get_Category:
-  - Syntax: `get_category [category]`
+- GetCategory:
+  - Syntax: `getcategory [category]`
   - Permissions: `MANAGE_GUILD`
   - Description: Gets all channels in the specified category, or lists categories if none specified.
-- Add_To_Category:
-  - Syntax: `add_to_category (category) (channel) [channel2] ...`
+- AddToCategory:
+  - Syntax: `addtocategory (category) (channel) [channel2] ...`
   - Permissions: `MANAGE_GUILD`
   - Description: Adds the listed channels to the specified category. If the category starts with `voice`, `channel` are the names of the voice channels, otherwise, they are text channel mentions.
-- RM_From_Category:
+- RMFromCategory:
   - Syntax: `rm_from_category (category) (channel) [channel2] ...`
   - Permissions: `MANAGE_GUILD`
   - Description: Removes the listed channels from the specified category. If the category starts with `voice`, `channel` are the names of the voice channels, otherwise, they are text channel mentions.
@@ -120,11 +121,11 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Description: Deletes role `name`, in the specified position if there's more than one with the same name.
 - RoleInfo:
   - Syntax: `roleinfo (name)`
-  - Aliases: `inforole`
+  - Aliases: `InfoRole`
   - Description: Returns information about a role.
 - ListRoles:
   - Syntax: `listroles`
-  - Aliases: `listrole`
+  - Aliases: `ListRole`
   - Permissions: `MANAGE_ROLES`
   - Description: Lists every role on the server. Potentially *very* long, so limited access.
 ### Custom Commands Commands
@@ -133,6 +134,7 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Description: Creates a Custom Command with name `name` and output `contents`. See the [[Custom Commands|Custom-Commands]] page for more information. A JSON file can be uploaded in place of the name and contents.
 - EditCC:
   - Syntax: `editcc (name) (contents)`
+  - Aliases: `NewCC`
   - Permissions: `MANAGE_MESSAGES` (for editing others' CCs)
   - Description: Changes the output of Custom Command `name` to `contents`. A JSON file can be uploaded in place of the name and contents.
 - DelCC:
@@ -156,12 +158,14 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Syntax: `restrictcc (name) [category]`
   - Permissions: `MANAGE_MESSAGES`
   - Description: Restricts the usage of the specified Custom Command to the specified category, or clears the restriction if no category is specified.
-- MuteCC:
-  - Syntax: `mutecc (name)`
+- CCMute:
+  - Syntax: `ccmute (name)`
+  - Aliases: `MuteCC`
   - Permissions: `MANAGE_MESSAGES`
   - Description: Toggles a CC mute on user `name`, preventing them from using Custom Commands.
-- BanCC:
-  - Syntax: `bancc (name)`
+- CCBan:
+  - Syntax: `ccban (name)`
+  - Aliases: `BanCC`
   - Permissions: `MANAGE_MESSAGES`
   - Description: Toggles a CC ban on user `name`, preventing them from making or editing Custom Commands.
 - ListCCBan:
@@ -171,15 +175,16 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
 ### Music Commands
 - JoinVoice:
   - Syntax: `joinvoice`
-  - Aliases: `joinvc`
+  - Aliases: `JoinVC`
   - Description: Causes the bot to join the voice channel you're in.
 - LeaveVoice:
   - Syntax: `leavevoice`
-  - Aliases: `leavevc`
+  - Aliases: `LeaveVC`
   - Permissions: `MUTE_MEMBERS` (to make the bot leave if music is playing)
   - Description: Causes the bot to leave the voice channel.
 - Play:
   - Syntax: `play (URL or search string)`
+  - Aliases: `PlaySong`
   - Description: Plays the song specified in the voice channel.
 - PauseSong:
   - Syntax: `pausesong`
@@ -198,9 +203,12 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Syntax: `stopsong [HARD]`
   - Permissions: `MUTE_MEMBERS`
   - Description: Stops the current song and empties the queue. If `HARD` is specified, removes all cached songs as well.
+- DeleteSong:
+  - Syntax: `deletesong (index)`
+  - Aliases: `DelSong`, `RMSong`
 - SongMode:
   - Syntax: `songmode (cycle/shuffle) (Cycle:none/all/one;Shuffle:on/off)`
-  - Aliases: `togglevc`
+  - Aliases: `ToggleVC`
   - Description: Enables/disables cycling of songs or shuffling of songs.
 - Queue:
   - Syntax: `queue`
@@ -208,25 +216,22 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
 - NowPlaying:
   - Syntax: `nowplaying`
   - Description: Prints information about the currently playing song.
-- Musicban:
+- MusicBan:
   - Syntax: `musicban (User ID or mention)`
   - Permissions: `MUTE_MEMBERS`
   - Description: Disallows the specified user from using music commands.
-- Musicunban:
+- MusicUnban:
   - Syntax: `musicunban (User ID or mention)`
   - Permissions: `MUTE_MEMBERS`
   - Description: Allows the specified user to use music commands.
-- Appendqueue:
+- AppendQueue:
   - Syntax: `appendqueue (list of songs)`
   - Permissions: `MUTE_MEMBERS`
   - Description: Appends the given songs to the queue, ignoring length restrictions.
-- Dumpqueue:
+- DumpQueue:
   - Syntax: `dumpqueue`
   - Permissions: `MUTE_MEMBERS`
   - Description: Dumps the current queue in !appendqueue arguments format.
-- Delqueue:
-  - Syntax: `delqueue`
-  - Description: Removes the serialized queue.
 ### Role Play Commands
 - Bio:
   - Syntax: `bio (name) [set/dump/delete] [field] [value]
@@ -235,8 +240,8 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
 - UploadBio:
   - Syntax: `uploadbio (file)`
   - Description: Uploads the attached JSON file as a bio, for creating or editing.
-- ListBio: 
-  - Syntax: `listbio [name]`
+- ListBios: 
+  - Syntax: `listbios [name]`
   - Description: Lists all bios, or all bios belonging to `name` if specified.
 - RaceRole:
   - Syntax: `racerole (add/remove) (rolemention) [rolemention2] ...`
@@ -261,18 +266,19 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Description: Displays the XP count of the specified user or yourself.
 - ListXP:
   - Syntax: `listxp [count]`
+  - Aliases: `XPLeaderboard`
   - Description: Displays `count` or 10 members with the highest XP values on the server.
 - EvalXP:
-  - Syntax: `evalxp`
+  - Syntax: `evalxp [depth]`
   - Permissions: `MANAGE_GUILD`
-  - Description: Recounts XP for all members in all XP-earning channels. Remember to `nukexp` first!
+  - Description: Recounts XP for all members in all XP-earning channels. If `depth` is specified, only searches the last `depth` messages in each channel. Remember to `nukexp` first!
 - NukeXP:
-  - Syntax: `nukexp`
+  - Syntax: `nukexp [user]`
   - Permissions: `MANAGE_GUILD`
-  - Description: Deletes the XP table for the server.
+  - Description: Deletes the XP table for the server, or just the user specified.
 - XPConfig:
   - Syntax: `xpconfig [option] [value]`
-  - Aliases: `xpsettings`
+  - Aliases: `XPSettings`
   - Permissions: `MANAGE_GUILD`
   - Description: Displays or edits the server's XP settings. Options: `low_cutoff (number)`: the minimum post length to earn XP. `xp_min (number)`: The XP earned for a minimum-length post. `xp_max (number)`: The XP earned for a maximum-length (2000 character) post. It is recommended that you `nukexp` and `evalxp` after changing these settings.
 ### Debug Commands
@@ -280,8 +286,8 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Syntax: `testmotds (month) (day) (weekday)`
   - Permissions: `MANAGE_GUILD`
   - Description: Outputs all valid MotDs for the given date.
-- Last_Error:
-  - Syntax: `last_error (command/event/unhandled)`
+- LastError:
+  - Syntax: `lasterror (command/event/unhandled)`
   - Permissions: `MANAGE_GUILD`
   - Description: Prints the last error to occur in the specified context.
 ### Other Commands
