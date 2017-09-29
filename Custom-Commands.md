@@ -1,6 +1,6 @@
 Red Star ships with a Custom Commands plugin that allows users to create their own commands that output text, and change based on the input. The Custom Commands mini-language is documented here.
 ## Tag Information
-Tags are snippets that perform actions. They follow this syntax: `<tag:arg1;arg2;arg3>` and can be nested indefinitely. Tags are evaluated in right-to-left order; this is important when working with variables. (Will be fixed soon)
+Tags are snippets that perform actions. They follow this syntax: `<tag:arg1;arg2;arg3>` and can be nested indefinitely. Tags are evaluated in left-to-right order.
 ### Input Tags
 - `args`
   - Syntax: `<args:(number or * or slice)>`
