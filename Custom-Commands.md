@@ -51,6 +51,9 @@ Tags are snippets that perform actions. They follow this syntax: `<tag:arg1;arg2
 - `random`
   - Syntax: `<random:arg1;arg2;...>`
   - Description: The `random` tag replaces itself with one of its arguments, chosen randomly.
+- `wrandom`
+  - Syntax: `<wrandom:arg1=weight1;arg2=weight2;...>`
+  - Description: The `wrandom` tag mimicks the function of `random` tag, with added weights to make certain options more or less common.
 - `randint`
   - Syntax: `<randint:int;[2ndint]>`
   - Description: The `randint` tag replaces itself with an integer between `int` and `2ndint`, or between 0 and `int` if 2ndint is unspecified.
