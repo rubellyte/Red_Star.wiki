@@ -39,6 +39,9 @@ Tags are snippets that perform actions. They follow this syntax: `<tag:arg1;arg2
 - `xor`
   - Syntax: `<match:arg1;arg2>`
   - Description: The `xor` tag replaces itself with `true` if the arguments do not match and `false` otherwise.
+- `assert`
+  - Syntax: `<assert:type;arg;default>`
+  - Description: Asserts the type of the provided `arg` and replaces itself with it if the type is valid. Replaces itself with `default` value if the type of `arg` is invalid or raises error if no `default` value is provided. Supported types: `int`, `float` and `tag`.
 - `getvar`
   - Syntax: `<getvar:var>`
   - Description: Gets the value of the variable `var`.
@@ -121,6 +124,35 @@ Tags are snippets that perform actions. They follow this syntax: `<tag:arg1;arg2
     - `!image=<url>`: sets the embed image (bottom). Requires a valid http(s) link to an image.
     - `!desc/!description=<string>`: sets the embed description. Description can handle hidden links in `[text](link)` format.
     - `<name>=<value>(=<inline>)`: any other arguments add a field to the embed, with corresponding name and text value. Inline can be true or false. Name can be up to 256 symbols, Value can be up to 1024 symbols.
+- `rpn`
+  - Syntax: `<rpn:expression>`
+  - Description: Evaluates the given expression in extended reverse polish notation stack.
+  - Notation: The parser utilises reverse polish notation like `1 2 +` instead of algebraic notation like `1 + 2`. Each number is pushed onto a LIFO stack, from which the operators pick them. So, input like `1 2 3` will result in stack that looks like `[3, 2, 1]`, with 3 being on top of the stack to be operated on. Position dependent operators reverse their input so that, for example, `4 2 /`is equivalent to `4 / 2` in algebraic notation. Such algoryhtm allows for more complex operations and calculating multiple results at the same time.
+  - Operators:
+    - Binary:
+      - `+, -, *, /`: basic arythmetic operators. Take two numbers and push the result back on the stack.
+      - `^`: power operator. `2 3 ^` equals `2 ^ 3` equals `8`.
+      - `%`: modulo from integer division, the remainder after division.
+      - `//`: integer division.
+      - `atan2`: returns `atan(y / x)`, in radians. The result is between -pi and pi. The vector in the plane from the origin to point `(x, y)` makes this angle with the positive X axis. The point of atan2() is that the signs of both inputs are known to it, so it can compute the correct quadrant for the angle. For example, `atan(1)` and `atan2(1, 1)` are both `pi/4`, but `atan2(-1, -1)` is `-3*pi/4`.
+      - `swap`: swaps the top two numbers in the stack.
+    - Unary:
+      - `sin, cos, tan`: return sine, cosine or tangent of given value.
+      - `log`: return the natural logarithm of the given value.
+      - `pop`: move the current number from the operating stack to result stack.
+      - `dup`: duplicate the current number in the operating stack.
+      - `drop`: remove the current number from the operating stack.
+    - Constants:
+      - `e`: eulers number `e = 2.718281…`, to available precision.
+      - `pi`: `π = 3.1415926…`, to available precision.
+      - `tau`: `τ = 6.283185…`, to available precision. Tau is a circle constant equal to 2π, the ratio of a circle’s circumference to its radius. To learn more about Tau, check out Vi Hart’s video [Pi is (still) Wrong](https://www.youtube.com/watch?v=jG7vhMMXagQ), and start celebrating Tau day by eating twice as much pie!
+      - `m2f`: one meter in feet, for conversion to hillbilly units.
+      - `m2i`: one meter in inches, for conversion to redneck units.
+
+- `time`
+  - Syntax: `<time:h/m/s;offset>`
+  - Description: Replaces itself with UTC hour/minute/second, with given offset. If no arguments are given, replaces itself with current UTC date and time.
+      
 - `noembed`
-  - Syntax `<noembed:url>`
-  - Description: replaces itself with the url encased in `<>` for compatibility purposes.
+  - Syntax: `<noembed:url>`
+  - Description: Replaces itself with the url encased in `<>` for compatibility purposes.
