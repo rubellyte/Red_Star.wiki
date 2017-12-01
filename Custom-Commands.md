@@ -135,10 +135,14 @@ Tags are snippets that perform actions. They follow this syntax: `<tag:arg1;arg2
       - `%`: modulo from integer division, the remainder after division.
       - `//`: integer division.
       - `atan2`: returns `atan(y / x)`, in radians. The result is between -pi and pi. The vector in the plane from the origin to point `(x, y)` makes this angle with the positive X axis. The point of atan2() is that the signs of both inputs are known to it, so it can compute the correct quadrant for the angle. For example, `atan(1)` and `atan2(1, 1)` are both `pi/4`, but `atan2(-1, -1)` is `-3*pi/4`.
+      - `log`: returns `log(y, x)` - logarithm of the first with the second as base.
       - `swap`: swaps the top two numbers in the stack.
     - Unary:
       - `sin, cos, tan`: return sine, cosine or tangent of given value.
-      - `log`: return the natural logarithm of the given value.
+      - `ln`: return the natural logarithm of the given value.
+      - `int`: turns the number on top of the stack into an integer, dropping anything after the decimal point.
+      - `round`: turns the number on top of the stack into an integer, rounding up or down.
+      - `modf`: splits the number on top of the stack into an integer and a decimal part, with integer on top of the stack.
       - `pop`: move the current number from the operating stack to result stack.
       - `dup`: duplicate the current number in the operating stack.
       - `drop`: remove the current number from the operating stack.
