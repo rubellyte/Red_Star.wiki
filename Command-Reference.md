@@ -6,37 +6,6 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Aliases: `prune`
   - Permissions: `MANAGE_MESSAGES`
   - Description: Purges `count` messages from the channel it's used in. Optionally search the messages for `matchstring` and only delete messages that match. `matchstring` can be a phrase, a regular expression (prefix with `re:`). Also optionally search for messages by the users listed in `list of authors` and only delete those.
-### Anti-Spam Commands
-- SpamEmoji:
-  - Syntax: `spamemoji (emoji)`
-  - Permissions: `MANAGE_GUILD`
-  - Description: Sets the spam reaction emoji to the specified emoji.
-- SpamDelete:
-  - Syntax: `spamdelete (enable/on/disable/off)`
-  - Permissions: `MANAGE_GUILD`
-  - Description: Enables or disables deleting of spam messages.
-- SpamRole:
-  - Syntax: `spamrole (disable/off) | (set) (role ID or Name) | (time/duration) (time in seconds)`
-  - Permissions: `MANAGE_GUILD`
-  - Description: Sets the role to apply on sufficient infractions, the time it should last, or disables it.
-- SpamBan:
-  - Syntax: `spamban (enable/on/disable/off)`
-  - Permissions: `MANAGE_GUILD`
-  - Description: Enables or disables bans for repeat spammers.
-- SpamInfractions:
-  - Syntax: `spaminfractions (duration) (seconds) | (set) (react/del/role/ban) (number) | (eval) [attribute=value, any number] | (nothing)`
-  - Aliases: `SpamInfs`
-  - Permissions: `MANAGE_GUILD`
-  - Description: Sets infraction thresholds, or infraction timeout.
-- SpamSettings:
-  - Syntax `spamsettings (messages)/(time) (number) | (eval) [attribute=value, any number]`
-  - Aliases: `SpamConfig`
-  - Permissions: `MANAGE_GUILD`
-  - Description: Sets number of messages for infraction, or spam timeout.
-- SpamList:
-  - Syntax: `spamlist`
-  - Permissions: `MANAGE_MESSAGES`
-  - Description: Lists members with non-zero spam infractions.
 ### Bot Management Commands
 - LogEvent:
   - Syntax: `logevent (add/remove) (event)`
@@ -74,6 +43,10 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Syntax: `save`
   - Permissions: `MANAGE_GUILD`
   - Description: Saves the plugin storage to disk.
+- Exec:
+  - Syntax: `exec (code in code block)`
+  - Permissions: `BOT_MAINTAINER`
+  - Description: Executes the given Python code in the plugin's context. Prints anything written to `self.res`. `aef` is included as an alias for `asyncio.ensure_future`.
 - Shutdown:
   - Syntax: `shutdown`
   - Permissions: `MANAGE_GUILD`
@@ -172,6 +145,9 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Syntax: `listccban`
   - Permissions: `MANAGE_MESSAGES`
   - Description: Lists all muted or banned users and their status.
+- RPN:
+  - Syntax: `rpn (expression)`
+  - Description: Evaluates an expression in Reverse Polish Notation syntax.
 ### Music Commands
 - JoinVoice:
   - Syntax: `joinvoice`
