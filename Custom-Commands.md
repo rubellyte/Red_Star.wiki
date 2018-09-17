@@ -388,17 +388,17 @@ Returns true if the calling user has any of the specified roles. Roles are speci
 Generates a discord embed with given arguments.
 Arguments must be passed in as `":key" "value"` pairs. Any key value that is not reserved is added to the embed as a field. Note that in that case, the key must be within 256 symbols and the value - within 1024.  
 Reserved key values include:
-  - `":!title"`
+  - `":!title"`  
 Sets embed title, accepts a string.
-  - `":!colour"/":!color"`
+  - `":!colour"/":!color"`  
 Sets embed colour. Accepts an integer or a hexadecimal string value.
-  - `":!url"`
+  - `":!url"`  
 Sets the url for the title to lead to.
-  - `":!thumbnail"`
+  - `":!thumbnail"`  
 Sets the thumbnail image (upper right corner). Requires a valid http(s) link to an image.
-  - `":!image"`
+  - `":!image"`  
 Sets the embed image (bottom). Requires a valid http(s) link to an image.
-  - `":!desc"/":!description"`
+  - `":!desc"/":!description"`  
 Sets the embed description. Description can handle hidden links in `[text](link)` format.
 
 Discord specific variables
