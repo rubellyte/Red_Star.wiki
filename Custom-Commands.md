@@ -48,6 +48,10 @@ The first symbol in the list is interpreted as a function to evaluate and the re
 For example: `(+ 1 2)` adds `1` and `2`.  
 Such notation is generally called "prefix notation".
 
+- Comment: `; any text here (+ a b)`
+  - A comment is a chunk of code that is ignored by the interpreter. Comments start with a semi-colon (`;`) and run until the end of the line (or the code), providing a way to remove chunks of code or leave helpful reminders.  
+Same as quotes, if you wish (for whatever reason) to have a variable with a semicolon in it's name, you can escape it: `\\;`.
+
 RSLisp evaluates the given expression recursively, and will output either the last returned value or value of a special environment variable, if `(print)` was used.
 
 Standard Environment
