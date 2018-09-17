@@ -14,6 +14,7 @@ Red Star ships with a Custom Command plugin that allows users to create their ow
   - [Regexp functions](#regexp-functions)
   - [Random functions](#random-functions)
   - [Time functions](#time-functions)
+  - [Discord specific functions](#discord-specific-functions)
   - [Discord specific variables](#discord-specific-variables)
   - [Math module functions](#math-module-functions)
     - [Number-theroretic and representation functions](#number-theroretic-and-representation-functions)
@@ -376,6 +377,30 @@ If **format** is given, it's interpreted according to [strftime format](https://
 **Offset** is interpreted as `hours:minutes:seconds`. Each part is optional: `3::` is a valid offset for a UTC+3 timezone.
 - `(time)`  
 Returns the time in seconds since the epoch as a floating point number.
+
+Discord specific functions
+---
+- `(delcall)`
+Removes the message that called the custom command.
+- `(hasrole a ... b)`
+Returns true if the calling user has any of the specified roles. Roles are specified by name, case-insensitive.
+- `(embed a ... b)`
+Generates a discord embed with given arguments.
+Arguments must be passed in as `":key" "value"` pairs. Any key value that is not reserved is added to the embed as a field. Note that in that case, the key must be within 256 symbols and the value - within 1024.
+
+Reserved key values include:
+  - `":!title"`
+Sets embed title, accepts a string.
+  - `":!colour"/":!color"`
+Sets embed colour. Accepts an integer or a hexadecimal string value.
+  - `":!url"`
+Sets the url for the title to lead to.
+  - `":!thumbnail"`
+Sets the thumbnail image (upper right corner). Requires a valid http(s) link to an image.
+  - `":!image"`
+Sets the embed image (bottom). Requires a valid http(s) link to an image.
+  - `":!desc"/":!description"`
+Sets the embed description. Description can handle hidden links in `[text](link)` format.
 
 Discord specific variables
 ---
