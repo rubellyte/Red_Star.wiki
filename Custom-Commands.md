@@ -380,14 +380,13 @@ Returns the time in seconds since the epoch as a floating point number.
 
 Discord specific functions
 ---
-- `(delcall)`
+- `(delcall)`  
 Removes the message that called the custom command.
-- `(hasrole a ... b)`
+- `(hasrole a ... b)`  
 Returns true if the calling user has any of the specified roles. Roles are specified by name, case-insensitive.
-- `(embed a ... b)`
+- `(embed a ... b)`  
 Generates a discord embed with given arguments.
-Arguments must be passed in as `":key" "value"` pairs. Any key value that is not reserved is added to the embed as a field. Note that in that case, the key must be within 256 symbols and the value - within 1024.
-
+Arguments must be passed in as `":key" "value"` pairs. Any key value that is not reserved is added to the embed as a field. Note that in that case, the key must be within 256 symbols and the value - within 1024.  
 Reserved key values include:
   - `":!title"`
 Sets embed title, accepts a string.
