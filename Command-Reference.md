@@ -2,280 +2,302 @@ This page lists all commands and their arguments.
 An argument in `(parentheses)` is required, while an argument in `[brackets]` is optional.
 ### Admin Commands
 - Purge: 
-  - Syntax: `purge (count) [matchstring] [list of authors]`
-  - Aliases: `prune`
+  - Syntax: `Purge (count) [match] [-u/--user USER] [-r/--regex] [-v/--verbose] [-e/--emulate/--dryrun] [-b/--before message_id] [-a/--after message_id]`
+  - Aliases: `Prune`
   - Permissions: `MANAGE_MESSAGES`
-  - Description: Purges `count` messages from the channel it's used in. Optionally search the messages for `matchstring` and only delete messages that match. `matchstring` can be a phrase, a regular expression (prefix with `re:`). Also optionally search for messages by the users listed in `list of authors` and only delete those.
+  - Description: Purges `count` messages from the channel it's used in. Optionally search the messages for `match` and only delete messages that match.
+  - Flags:
+    - With `-[-u]ser (user)`, the bot will only delete messages from the specified user.
+    - With `-[-b]efore (msg_id)`, only messages before the given message ID will be deleted.
+    - With `-[-a]fter (msg_id)`, only messages after the given message ID will be deleted.
+    - With `-[-r]egex`, `match` is interpreted as a regular expression for more powerful matching. 
+    - With `-[-v]erbose`, complete information on deleted messages is dumped into the bot log.
+    - With `-[-e]mulate`, the bot will count and return the messages that *would* be deleted with the match string.
 ### Bot Management Commands
 - LogEvent:
-  - Syntax: `logevent (add/remove) (event)`
+  - Syntax: `LogEvent (add/remove) (event)`
   - Permissions: `MANAGE_GUILD`
   - Description: Adds or removes event types to be logged by `logger`.
 - UpdateName:
-  - Syntax: `updatename (username?) (name)`
-  - Permissions: `BOT_MAINTAINER, MANAGE_GUILD` (`BOT_MAINTAINER` is required to change the bot's username)
+  - Syntax: `UpdateName (username?) (name)`
+  - Permissions: `MANAGE_GUILD` (`BOT_MAINTAINER` is required to change the bot's username)
   - Description: Changes the bot's nickname (or username if `username?` is true) to the given name.
+  - Can be used in DMs.
 - UpdateAvatar:
-  - Syntax: `updateavatar (URL)`
+  - Syntax: `UpdateAvatar (URL)`
   - Permissions: `BOT_MAINTAINER, MANAGE_GUILD`
   - Description: Changes the avatar of the bot to the image at `URL`.
+  - Can be used in DMs.
 - GetConfig:
-  - Syntax: `getconfig (path/to/value)`
+  - Syntax: `GetConfig (path/to/value) [-f/--file file]`
   - Permissions: `BOT_MAINTAINER, MANAGE_GUILD`
   - Description: Displays the value at the specified config path.
+  - Flags:
+    - With `-[-f]ile (file)`, GetConfig will read and return from the specified plugin config/storage file instead of `config.json`.
+  - Can be used in DMs.
 - SetConfig:
-  - Syntax: `setconfig (path/to/value) (value)`
+  - Syntax: `SetConfig (path/to/value) (value or -r/--remove) [-a/--append] [-k/--addkey key_name] [-t/--type type] [-f/--file file]`
   - Permissions: `BOT_MAINTAINER, MANAGE_GUILD`
   - Description: Changes the config value at the specified path to the specified value.
+  - Flags:
+    - With `-[-f]ile`, SetConfig will write to the specified plugin config/storage file instead of `config.json`.
+    - With `-[-r]emove`, SetConfig will delete the specified key instead of editing it.
+    - With `-[-a]ppend`, SetConfig will append `value` to the specified array instead of overwriting it.
+    - With `--add[k]ey (key)`, SetConfig will add `"key": value` to the specified object instead of overwriting it.
+    - With `-[-t]ype (type)`, SetConfig will ignore type-checking and force `value` to be the specified type.
+  - Can be used in DMs.
 - Activate:
-  - Syntax: `activate (plugin) [permanent]`
-  - Permissions: `BOT_MAINTAINER, MANAGE_GUILD`
+  - Syntax: `Activate (plugin) [permanent]`
+  - Permissions: `BOT_MAINTAINER`
   - Description: Activates the specified inactive plugin. If `permanent` is true, the plugin will be loaded on subsequent restarts as well.
+  - Can be used in DMs.
 - Deactivate:
-  - Syntax: `deactivate (plugin) [permanent]`
-  - Permissions: `BOT_MAINTAINER, MANAGE_GUILD`
+  - Syntax: `Deactivate (plugin) [permanent]`
+  - Permissions: `BOT_MAINTAINER`
   - Description: Deactivates the specified active plugin. Note that you cannot deactivate bot_management. If `permanent` is true, the plugin will not be loaded on subsequent restarts as well.
+  - Can be used in DMs.
+- ReloadPlugin:
+  - Syntax: `ReloadPlugin (plugin)`
+  - Permissions: `BOT_MAINTAINER`
+  - Description: Reloads an active plugin, clearing out its in-memory data and pulling in code edits.
+  - Can be used in DMs.
 - ListPlugins:
-  - Syntax: `listplugins`
-  - Permissions: `BOT_MAINTAINER, MANAGE_GUILD`
+  - Syntax: `ListPlugins`
+  - Permissions: `BOT_MAINTAINER`
   - Description: Lists all plugins and their activation status.
-- Save:
-  - Syntax: `save`
-  - Permissions: `MANAGE_GUILD`
-  - Description: Saves the plugin storage to disk.
+  - Can be used in DMs.
 - Exec:
-  - Syntax: `exec (code in code block)`
+  - Syntax: `Exec (code in code block)`
   - Permissions: `BOT_MAINTAINER`
   - Description: Executes the given Python code in the plugin's context. Prints anything written to `self.res`. `aef` is included as an alias for `asyncio.ensure_future`.
+  - Can be used in DMs.
 - Shutdown:
-  - Syntax: `shutdown`
+  - Syntax: `Shutdown`
   - Permissions: `MANAGE_GUILD`
   - Description: Shuts down the bot.
+  - Can be used in DMs.
 ### Channel Management Commands
 - GetChannel:
-  - Syntax: `getchannel [type]`
+  - Syntax: `GetChannel [type]`
   - Permissions: `MANAGE_GUILD`
   - Description: Retrieves the channel of the specified type, or all channels set for the server if none specified.
 - SetChannel:
-  - Syntax: `setchannel (type) [channel]`
+  - Syntax: `SetChannel (type) [channel]`
   - Permissions: `MANAGE_GUILD`
   - Description: Sets the specified channel type to the specified channel. If `channel` is a text channel, use a mention. If `channel` is a voice channel, use its name. If `channel` is missing, unsets the channel for that type.
 - GetCategory:
-  - Syntax: `getcategory [category]`
+  - Syntax: `GetCategory [category]`
   - Permissions: `MANAGE_GUILD`
   - Description: Gets all channels in the specified category, or lists categories if none specified.
 - AddToCategory:
-  - Syntax: `addtocategory (category) (channel) [channel2] ...`
+  - Syntax: `AddToCategory (category) (channel) [channel2] ...`
   - Permissions: `MANAGE_GUILD`
   - Description: Adds the listed channels to the specified category. If the category starts with `voice`, `channel` are the names of the voice channels, otherwise, they are text channel mentions.
 - RMFromCategory:
-  - Syntax: `rm_from_category (category) (channel) [channel2] ...`
+  - Syntax: `RmFromCategory (category) (channel) [channel2] ...`
   - Permissions: `MANAGE_GUILD`
   - Description: Removes the listed channels from the specified category. If the category starts with `voice`, `channel` are the names of the voice channels, otherwise, they are text channel mentions.
 ### Info Commands
 - Help:
-  - Syntax: `help [command/category]`
+  - Syntax: `Help [command/category]`
   - Description: Lists information about a command, commands in a category, or lists categories.
 - About:
-  - Syntax: `about`
+  - Syntax: `About`
   - Description: Displays information about the Red Star bot.
 ### Roles Commands
 - CreateRole:
-  - Syntax: `createrole (name) (base) [name=string] [colour=FFFFFF] [hoist=bool] [mentionable=bool] [position=int]`
+  - Syntax: `CreateRole (name) (ROLE) [-n/--name string] [-c/--colour FFFFFF] [-h/--hoist bool] [-m/--mentionable bool] [-p/--position int]`
   - Permissions: `MANAGE_ROLES`
-  - Description: Creates a new role named `name` based on `base` with the given parameters.
+  - Description: Creates a new role named `name` based on `ROLE` with the given parameters.
+  - Flags:
+    - With `-[-n]ame (string)`, the new role's name will be set to `string`.
+    - With `-[-c]olo[u]r (hexcode)`, the new role's color will be set to `hexcode`.
+    - With `-[-h]oist (bool)`, the new role's "display separately" status will be set to `bool`.
+    - With `-[-m]entionable (bool)`, the new role's mentionability will be set to `bool`.
+    - With `-[-p]osition (index)`, the new role's position in the role list will be set to `index`.
 - EditRole:
-  - Syntax: `editrole (name) [name=string] [colour=FFFFFF] [hoist=bool] [mentionable=bool] [position=int]`
+  - Syntax: `EditRole (ROLE) [-n/--name string] [-c/--colour FFFFFF] [-h/--hoist bool] [-m/--mentionable bool] 
   - Permissions: `MANAGE_ROLES`
-  - Description: Edits role `name` with the given parameters.
+  - Description: Edits `ROLE` with the given parameters.
+  - Flags:
+    - With `-[-n]ame (string)`, the new role's name will be set to `string`.
+    - With `-[-c]olo[u]r (hexcode)`, the new role's color will be set to `hexcode`.
+    - With `-[-h]oist (bool)`, the new role's "display separately" status will be set to `bool`.
+    - With `-[-m]entionable (bool)`, the new role's mentionability will be set to `bool`.
+    - With `-[-p]osition (index)`, the new role's position in the role list will be set to `index`.[-p/--position int]`
 - DeleteRole:
-  - Syntax: `deleterole (name) [position]`
+  - Syntax: `DeleteRole (ROLE) [position]`
   - Permissions: `MANAGE_ROLES`
-  - Description: Deletes role `name`, in the specified position if there's more than one with the same name.
+  - Description: Deletes `ROLE`, in the specified position if there's more than one with the same name.
 - RoleInfo:
-  - Syntax: `roleinfo (name)`
+  - Syntax: `RoleInfo (ROLE)`
   - Aliases: `InfoRole`
-  - Description: Returns information about a role.
+  - Description: Returns detailed information about `ROLE`.
 - ListRoles:
-  - Syntax: `listroles`
+  - Syntax: `ListRoles`
   - Aliases: `ListRole`
   - Permissions: `MANAGE_ROLES`
   - Description: Lists every role on the server. Potentially *very* long, so limited access.
 ### Custom Commands Commands
 - CreateCC:
-  - Syntax: `createcc (name) (contents or file)`
-  - Description: Creates a Custom Command with name `name` and output `contents`. See the [[Custom Commands|Custom-Commands]] page for more information. A JSON file can be uploaded in place of the name and contents.
-- EditCC:
-  - Syntax: `editcc (name) (contents)`
+  - Syntax: `CreateCC [-s/--source [name]] (name) (contents or file)`
   - Aliases: `NewCC`
+  - Description: Creates a Custom Command with name `name` and output `contents`. See the [[Custom Commands|Custom-Commands]] page for more information. A JSON file can be uploaded in place of the name and contents.
+  - Flags:
+    - With `-[-s]ource [name]`, the attached file will be considered RSLisp source code instead of a JSON CC dump, and given the name `name`, or the filename if not specified.
+- EditCC:
+  - Syntax: `EditCC [-s/--source [name]] (name) (contents)`
   - Permissions: `MANAGE_MESSAGES` (for editing others' CCs)
   - Description: Changes the output of Custom Command `name` to `contents`. A JSON file can be uploaded in place of the name and contents.
-- DelCC:
-  - Syntax: `delcc (name)`
+  - Flags:
+    - With `-[-s]ource [name]`, the attached file will be considered RSLisp source code instead of a JSON CC dump, and given the name `name`, or the filename if not specified.
+- DeleteCC:
+  - Syntax: `DeleteCC (name)`
+  - Aliases: `DelCC, RMCC`
   - Permissions: `MANAGE_MESSAGES` (for deleting others' CCs)
   - Description: Deletes the Custom Command `name`
 - CCInfo:
-  - Syntax: `ccinfo (name)`
+  - Syntax: `CCInfo (name)`
   - Description: Displays information about Custom Command `name`.
 - DumpCC: 
-  - Syntax: `dumpcc (name)`
+  - Syntax: `DumpCC (name)`
   - Description: Dumps the specified Custom Command to a JSON file.
 - SearchCCs:
-  - Syntax: `searchccs (search)`
+  - Syntax: `SearchCCs (search)`
+  - Aliases: `SearchCC, ListCCs, ListCC`
   - Description: Returns a list of Custom Commands with names or authors matching `search`. If `search` is `*`, returns all Custom Commands.
 - LockCC:
-  - Syntax: `lockcc (name)`
+  - Syntax: `LockCC (name)`
   - Permissions: `MANAGE_MESSAGES`
   - Description: Toggles the lock on Custom Command `name`, preventing it from being used.
 - RestrictCC:
-  - Syntax: `restrictcc (name) [category]`
+  - Syntax: `RestrictCC (name) [category]`
   - Permissions: `MANAGE_MESSAGES`
   - Description: Restricts the usage of the specified Custom Command to the specified category, or clears the restriction if no category is specified.
 - CCMute:
-  - Syntax: `ccmute (name)`
+  - Syntax: `CCMute (USER)`
   - Aliases: `MuteCC`
   - Permissions: `MANAGE_MESSAGES`
-  - Description: Toggles a CC mute on user `name`, preventing them from using Custom Commands.
+  - Description: Toggles a CC mute on `USER`, preventing them from using Custom Commands.
 - CCBan:
-  - Syntax: `ccban (name)`
+  - Syntax: `CCBan (USER)`
   - Aliases: `BanCC`
   - Permissions: `MANAGE_MESSAGES`
-  - Description: Toggles a CC ban on user `name`, preventing them from making or editing Custom Commands.
-- ListCCBan:
-  - Syntax: `listccban`
+  - Description: Toggles a CC ban on `USER`, preventing them from making or editing Custom Commands.
+- ListCCBans:
+  - Syntax: `ListCCBans`
   - Permissions: `MANAGE_MESSAGES`
   - Description: Lists all muted or banned users and their status.
 - RPN:
-  - Syntax: `rpn (expression)`
+  - Syntax: `RPN (expression)`
   - Description: Evaluates an expression in Reverse Polish Notation syntax.
+- EvalCC:
+  - Syntax: `EvalCC (CC source code)`
+  - Permissions: `MANAGE_MESSAGES`
+  - Description: Runs the given CC source code without uploading it.
 ### Music Commands
 - JoinVoice:
-  - Syntax: `joinvoice`
+  - Syntax: `JoinVoice`
   - Aliases: `JoinVC`
   - Description: Causes the bot to join the voice channel you're in.
 - LeaveVoice:
-  - Syntax: `leavevoice`
+  - Syntax: `LeaveVoice`
   - Aliases: `LeaveVC`
   - Permissions: `MUTE_MEMBERS` (to make the bot leave if music is playing)
   - Description: Causes the bot to leave the voice channel.
-- Play:
-  - Syntax: `play (URL or search string)`
-  - Aliases: `PlaySong`
+- PlaySong:
+  - Syntax: `PlaySong (URL or search string)`
+  - Aliases: `Play`
   - Description: Plays the song specified in the voice channel.
 - PauseSong:
-  - Syntax: `pausesong`
-  - Description: Pauses the currently playing song.
-- ResumeSong:
-  - Syntax: `resumesong`
-  - Description: Resumes the currently playing song.
+  - Syntax: `PauseSong`
+  - Aliases: `Pause, ResumeSong, Resume`
+  - Description: Toggles pause on the currently playing song.
 - SkipSong:
-  - Syntax: `skipsong`
+  - Syntax: `SkipSong`
+  - Aliases: `Skip`
   - Permissions: `MUTE_MEMBERS` (for instant skipping)
   - Description: Votes to skip the currently playing song.
-- Volume:
-  - Syntax: `volume [0-100]`
+- SongVolume:
+  - Syntax: `SongVolume [0-100]`
+  - Aliases: `Volume`
   - Description: Sets the volume to the given number, or prints the current volume.
-- StopSong:
-  - Syntax: `stopsong [HARD]`
+- StopMusic:
+  - Syntax: `StopMusic`
+  - Aliases: `StopSong, Stop`
   - Permissions: `MUTE_MEMBERS`
-  - Description: Stops the current song and empties the queue. If `HARD` is specified, removes all cached songs as well.
+  - Description: Stops the current song and empties the queue.
 - DeleteSong:
-  - Syntax: `deletesong (index)`
+  - Syntax: `DeleteSong (index)`
   - Aliases: `DelSong`, `RMSong`
+  - Permissions: `MUTE_MEMBERS`
+  - Description: Deletes the song at `index` in the queue.
 - SongMode:
-  - Syntax: `songmode (cycle/shuffle) (Cycle:none/all/one;Shuffle:on/off)`
-  - Aliases: `ToggleVC`
-  - Description: Enables/disables cycling of songs or shuffling of songs.
-- Queue:
-  - Syntax: `queue`
+  - Syntax: `SongMode [n/normal|rs/repeat_song|rq/repeat_queue|s/shuffle|sr/shuffle_repeat]`
+  - Aliases: `Shuffle, Repeat`
+  - Description: Sets the playback mode of the bot; `normal` plays songs in order, removing them as it does; `repeat_song` repeats the same song continuously; `repeat_queue` plays songs in order, inserting them into the end of the queue after playback; `shuffle` plays the songs in random order, removing them as it does; `shuffle_repeat` is a combination of `shuffle` and `repeat_queue`.
+- SongQueue:
+  - Syntax: `SongQueue`
+  - Aliases: `Queue`
   - Description: Prints out the song queue.
 - NowPlaying:
-  - Syntax: `nowplaying`
-  - Description: Prints information about the currently playing song.
+  - Syntax: `NowPlaying`
+  - Aliases: `SongInfo`
+  - Description: Prints detailed information about the currently playing song in a pretty-formatted embed.
 - MusicBan:
-  - Syntax: `musicban (User ID or mention)`
+  - Syntax: `MusicBan (USER)`
   - Permissions: `MUTE_MEMBERS`
-  - Description: Disallows the specified user from using music commands.
-- MusicUnban:
-  - Syntax: `musicunban (User ID or mention)`
-  - Permissions: `MUTE_MEMBERS`
-  - Description: Allows the specified user to use music commands.
-- AppendQueue:
-  - Syntax: `appendqueue (list of songs)`
-  - Permissions: `MUTE_MEMBERS`
-  - Description: Appends the given songs to the queue, ignoring length restrictions.
-- DumpQueue:
-  - Syntax: `dumpqueue`
-  - Permissions: `MUTE_MEMBERS`
-  - Description: Dumps the current queue in !appendqueue arguments format.
-### Role Play Commands
-- Bio:
-  - Syntax: `bio (name) [set/dump/delete] [field] [value]
-  - Permissions: `MANAGE_MESSAGES` (to delete others' bios)
-  - Description: If no mode specified, prints the specified bio. If `dump`, dumps the specified bio into a JSON file. If `delete`, deletes the specified bio. If `set`, the bio is created if it does not already exist, and a variety of fields can be modified on the bio. Fields: 64 character limit: `race`, `gender`, `height`, `age`, 1024 character limit: `appearance`, `equipment`, `skills`, `personality`, `backstory`, `interests`, URL: `theme`, `link`. Setting `race` to a registered race role gives the printed bio that role's color.
-- UploadBio:
-  - Syntax: `uploadbio (file)`
-  - Description: Uploads the attached JSON file as a bio, for creating or editing.
-- ListBios: 
-  - Syntax: `listbios [name]`
-  - Description: Lists all bios, or all bios belonging to `name` if specified.
-- RaceRole:
-  - Syntax: `racerole (add/remove) (rolemention) [rolemention2] ...`
-  - Permissions: `MANAGE_MESSAGES`
-  - Description: Adds or removes the specified roles from the race role list.
-- ListRaceRoles:
-  - Syntax: `listraceroles`
-  - Description: Lists all currently set race roles.
-- GetRaceRole:
-  - Syntax: `getracerole (role)`
-  - Description: Gives the user the specified race role. Fails if this command is disabled in config.
-- Roll:
-  - Syntax: `roll [count]d[sides][+/-mod][a/d]`
-  - Description: Rolls `count` dice with `sides`, adding the result and `mod`, optionally with advantage `a` or disadvantage `d`.
-- ReloadBio:
-  - Syntax: `reloadbio`
-  - Permissions: `MANAGE_MESSAGES`
-  - Description: Reloads the bios from file.
-### Levelling Commands
-- XP:
-  - Syntax: `xp [user]`
-  - Description: Displays the XP count of the specified user or yourself.
-- ListXP:
-  - Syntax: `listxp [count]`
-  - Aliases: `XPLeaderboard`
-  - Description: Displays `count` or 10 members with the highest XP values on the server.
-- EvalXP:
-  - Syntax: `evalxp [depth]`
+  - Description: Toggles a music ban on `user`, preventing them from using music-bot commands.
+- MusicConfig:
+  - Syntax: `MusicConfig [option (value)]`
   - Permissions: `MANAGE_GUILD`
-  - Description: Recounts XP for all members in all XP-earning channels. If `depth` is specified, only searches the last `depth` messages in each channel. Remember to `nukexp` first!
-- NukeXP:
-  - Syntax: `nukexp [user]`
-  - Permissions: `MANAGE_GUILD`
-  - Description: Deletes the XP table for the server, or just the user specified.
-- XPConfig:
-  - Syntax: `xpconfig [option] [value]`
-  - Aliases: `XPSettings`
-  - Permissions: `MANAGE_GUILD`
-  - Description: Displays or edits the server's XP settings. Options: `low_cutoff (number)`: the minimum post length to earn XP. `xp_min (number)`: The XP earned for a minimum-length post. `xp_max (number)`: The XP earned for a maximum-length (2000 character) post. It is recommended that you `nukexp` and `evalxp` after changing these settings.
+  - Description: Allows the editing of per-server config options for the music player, or lists the current configuration. Allowed values are `max_queue_length (int)`, `max_video_length (seconds)`, `print_queue_on_edit (bool)`, and `vote_skip_threshold (decimal)`.
+### Reminder Commands
+- Remind
+  - Syntax: `Remind (reminder) [-d/--delay DD//@HH:MM:SS] [-t/--time DD/MM/YYYY@HH:MM:SS] [-r/--recurring y/m/d###] [-p/--private]`
+  - Description: Schedules a reminder. When `--time` is reached or `--delay` has passed, the bot will ping you with `reminder`. Either `--delay` or `--time` must be specified. When writing times, unneeded numbers may be skipped as long as the separators are intact; `08:00:00` and `8::` are functionally equivalent.
+  - Flags:
+    - With `-[-d]elay DD//@HH:MM:SS`, the reminder will be set to trigger at the given amount of time in the future.
+    - With `-[-t]ime DD/MM/YYYY@HH:MM:SS`, the reminder will be set to trigger at the given time. Must be in the future.
+    - With `-[-r]ecurring y/m/d###`. the bot will automatically reschedule the reminder for the given amount of time in the future once it has triggered.
+    - With `-[-p]rivate`, the bot will send you a Direct Message with the reminder instead of posting it in a public channel.
+- RemindList
+  - Syntax: `RemindList [del/delete/- (index)]`
+  - Description: Prints out all of your currently scheduled reminders. When used with the `delete` argument, deletes the reminder at `index`.
 ### Debug Commands
 - TestMotDs:
-  - Syntax: `testmotds (month) (day) (weekday)`
+  - Syntax: `TestMotDs (month) (day) (weekday)`
   - Permissions: `MANAGE_GUILD`
   - Description: Outputs all valid MotDs for the given date.
 - LastError:
-  - Syntax: `lasterror (command/event/unhandled)`
+  - Syntax: `LastError (command/event/unhandled)`
   - Permissions: `MANAGE_GUILD`
   - Description: Prints the last error to occur in the specified context.
+  - Can be used in DMs.
 ### Other Commands
 - AddMotD:
-  - Syntax: `addmotd (month) (day) (line)`
+  - Syntax: `AddMotD (month) (day) (line)`
   - Permissions: `MANAGE_GUILD`
   - Description: Adds an MotD for the specified date.
 - AddHoliday:
-  - Syntax: `addholiday (month) (day)`
+  - Syntax: `AddHoliday (month) (day)`
   - Permissions: `MANAGE_GUILD`
   - Description: Adds a holiday on the specified date.
-- Dump:
-  - Syntax: `dump (latest msg) (earliest msg) [filename]`
-  - Permissions: `MANAGE_MESSAGES`
-  - Description: Dumps a log of the channel, from `earliest msg` to `latest msg`, to a file.
+- StartVote:
+  - Syntax: `StartVote (HID) (Query) [Responses, up to 20] [-1/--question (str), up to 20] [-v/vote_limit (int)] [-n/--no_retracting]`
+  - Description: Starts a poll. HID is used to interact with the poll, so make sure it's simple and memorable. Arguments can be wrapped in quotes for multi-word questions or answers.
+  - Flags:
+    - With `-1/--question (str)`, you can define responses non-positionally.
+    - With `-[-v]ote_limit (int)`, you can allow users to vote up for up to `int` different options, or all if `int` is 0.
+    - With `-[-n]o_retracting`, you can prevent users from being able to change their vote.
+- Vote:
+  - Syntax: `Vote (HID) (option)`
+  - Aliases: `UpVote`
+  - Description: Votes on poll `HID` for option `option`, which should be a single letter.
+- DownVote:
+  - Syntax: `DownVote (HID) (option)` 
+  - Description: Removes your vote on `option` on poll `HID`, if you had one.
+- EndVote:
+  - Syntax: `EndVote (HID)`
+  - Permissions: `MANAGE_MESSAGES` (to end others' polls)
+  - Description: Ends vote `HID` and displays the results.
