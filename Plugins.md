@@ -29,3 +29,9 @@ Music Player provides commands to play music on voice channels, including queue,
 
 ### Roles
 Roles provides various commands for creating, editing, deleting, and getting information on roles.
+
+### Reminder
+Reminder provides commands for creating and managing reminders.
+
+### Voting
+Voting provides commands for creating, configuring, and voting in polls, and getting their results.
