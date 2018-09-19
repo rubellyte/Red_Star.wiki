@@ -252,6 +252,25 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Syntax: `MusicConfig [option (value)]`
   - Permissions: `MANAGE_GUILD`
   - Description: Allows the editing of per-server config options for the music player, or lists the current configuration. Allowed values are `max_queue_length (int)`, `max_video_length (seconds)`, `print_queue_on_edit (bool)`, and `vote_skip_threshold (decimal)`.
+### Voting Commands
+- StartVote:
+  - Syntax: `StartVote (HID) (Query) [Responses, up to 20] [-1/--question (str), up to 20] [-v/vote_limit (int)] [-n/--no_retracting]`
+  - Description: Starts a poll. HID is used to interact with the poll, so make sure it's simple and memorable. Arguments can be wrapped in quotes for multi-word questions or answers.
+  - Flags:
+    - With `-1/--question (str)`, you can define responses non-positionally.
+    - With `-[-v]ote_limit (int)`, you can allow users to vote up for up to `int` different options, or all if `int` is 0.
+    - With `-[-n]o_retracting`, you can prevent users from being able to change their vote.
+- Vote:
+  - Syntax: `Vote (HID) (option)`
+  - Aliases: `UpVote`
+  - Description: Votes on poll `HID` for option `option`, which should be a single letter.
+- DownVote:
+  - Syntax: `DownVote (HID) (option)` 
+  - Description: Removes your vote on `option` on poll `HID`, if you had one.
+- EndVote:
+  - Syntax: `EndVote (HID)`
+  - Permissions: `MANAGE_MESSAGES` (to end others' polls)
+  - Description: Ends vote `HID` and displays the results.
 ### Reminder Commands
 - Remind
   - Syntax: `Remind (reminder) [-d/--delay DD//@HH:MM:SS] [-t/--time DD/MM/YYYY@HH:MM:SS] [-r/--recurring y/m/d###] [-p/--private]`
@@ -283,21 +302,3 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
   - Syntax: `AddHoliday (month) (day)`
   - Permissions: `MANAGE_GUILD`
   - Description: Adds a holiday on the specified date.
-- StartVote:
-  - Syntax: `StartVote (HID) (Query) [Responses, up to 20] [-1/--question (str), up to 20] [-v/vote_limit (int)] [-n/--no_retracting]`
-  - Description: Starts a poll. HID is used to interact with the poll, so make sure it's simple and memorable. Arguments can be wrapped in quotes for multi-word questions or answers.
-  - Flags:
-    - With `-1/--question (str)`, you can define responses non-positionally.
-    - With `-[-v]ote_limit (int)`, you can allow users to vote up for up to `int` different options, or all if `int` is 0.
-    - With `-[-n]o_retracting`, you can prevent users from being able to change their vote.
-- Vote:
-  - Syntax: `Vote (HID) (option)`
-  - Aliases: `UpVote`
-  - Description: Votes on poll `HID` for option `option`, which should be a single letter.
-- DownVote:
-  - Syntax: `DownVote (HID) (option)` 
-  - Description: Removes your vote on `option` on poll `HID`, if you had one.
-- EndVote:
-  - Syntax: `EndVote (HID)`
-  - Permissions: `MANAGE_MESSAGES` (to end others' polls)
-  - Description: Ends vote `HID` and displays the results.
