@@ -1,18 +1,19 @@
 # Adding a bot to your server
 To use a Discord bot, you will need to create a Discord application. Go to 
 [this page](https://discordapp.com/developers/applications/me) and click the
- "New Application" button.
- Give your bot a descriptive name; giving it an avatar or description is optional.
+"Create an application" button.
+
+Give your bot a descriptive name; giving it an avatar or description is optional,
+but the name will be used as the default name for the bot.
  
- Once you have created your application, you must create a bot user by clicking the "Create a Bot User" option on 
- the application's page.
+Once you have created your application, navigate to the "Bot" tab on the left and click "Add Bot." This will create a new bot account!
  
- To add the bot to your server, go to `https://discordapp.com/oauth2/authorize?&client_id=CLIENT_ID&scope=bot&permissions=0`
- (replacing `CLIENT_ID` with your application's client ID) and add the 
- bot to your server.
+To add the bot to your server, go to
+`https://discordapp.com/oauth2/authorize?&client_id=CLIENT_ID&scope=bot&permissions=0`
+(replacing `CLIENT_ID` with your application's client ID, which can be obtained from the "General Information" tab) and add the bot to your server.
+
+Alternatively, you can go to the "OAuth2" tab of your application, check off the "bot" scope, and copy the URL from there. You may also include permissions to be granted in this link, if you'd rather not make the bot its own role.
  
- Once the bot is added to your server, copy the token 
- and client id from the application to the fields in config.json. Get the 
- channel id for a given channel by enabling Developer Mode in 
- Discord, right-clicking a channel, and clicking "Copy ID," then paste this 
- ID into the "channel" field in config.json. The bot should now be able to connect to your server.
+Once the bot is added to your server, copy the token 
+from the "Bot" tab to the "token" field in config.json. Once started,
+the bot should now automatically connect to your server, with no further configuration required.
