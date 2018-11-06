@@ -15,9 +15,9 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
     - With `-[-e]mulate`, the bot will count and return the messages that *would* be deleted with the match string.
 ### Bot Management Commands
 - LogEvent:
-  - Syntax: `LogEvent (add/remove) (event)`
+  - Syntax: `LogEvent [add/remove (event)]`
   - Permissions: `MANAGE_GUILD`
-  - Description: Adds or removes event types to be logged by `logger`.
+  - Description: Adds or removes event types to be logged by `logger`, or lists valid event types if none specified.
 - UpdateName:
   - Syntax: `UpdateName (username?) (name)`
   - Permissions: `MANAGE_GUILD` (`BOT_MAINTAINER` is required to change the bot's username)
@@ -80,7 +80,7 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
 - GetChannel:
   - Syntax: `GetChannel [type]`
   - Permissions: `MANAGE_GUILD`
-  - Description: Retrieves the channel of the specified type, or all channels set for the server if none specified.
+  - Description: Retrieves the channel of the specified type, or all channel types for the server if none specified.
 - SetChannel:
   - Syntax: `SetChannel (type) [channel]`
   - Permissions: `MANAGE_GUILD`
@@ -251,7 +251,7 @@ An argument in `(parentheses)` is required, while an argument in `[brackets]` is
 - MusicConfig:
   - Syntax: `MusicConfig [option (value)]`
   - Permissions: `MANAGE_GUILD`
-  - Description: Allows the editing of per-server config options for the music player, or lists the current configuration. Allowed values are `max_queue_length (int)`, `max_video_length (seconds)`, `print_queue_on_edit (bool)`, and `vote_skip_threshold (decimal)`.
+  - Description: Allows the editing of per-server config options for the music player, or lists the current configuration. Allowed values are `idle_disconnect_time (int)`, `max_queue_length (int)`, `max_video_length (seconds)`, `print_queue_on_edit (bool)`, and `vote_skip_threshold (decimal)`.
 ### Voting Commands
 - StartVote:
   - Syntax: `StartVote (HID) (Query) [Responses, up to 20] [-1/--question (str), up to 20] [-v/vote_limit (int)] [-n/--no_retracting]`
