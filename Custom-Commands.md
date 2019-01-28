@@ -152,7 +152,7 @@ Note: `(null? a)` is equal to `(== a (list))`.
 - `(file filename)`  
 Attempts to load a cc data file under the name **filename**. The name must be an [identifier](https://docs.python.org/3/reference/lexical_analysis.html#identifiers), and the data file must be uploaded using the UploadCCData command.  
 The data is loaded from a json file and into a data structure which can be readily accessed.  
-It is possible to use `(unquote (file filename))` as an ad-hoc library implementation, if the JSON is formatted properly, for example `(+ 1 2)` would look like `["+" 1 2]`.
+It is possible to use `(unquote (file filename))` as an ad-hoc library implementation, if the JSON is formatted properly, for example `(+ 1 2)` would look like `["+", 1, 2]`.
 
 Lists and iterators
 ---
